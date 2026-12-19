@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="th">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>Momo Solar 360° • บ้านจำลอง</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173c38;--soft:#51706b;--mint:#008774;--pale:#e6f4ee;--gold:#d88714;--line:#dce6e2}
+body{margin:0;background:#f4f7f5;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Thonburi","Leelawadee UI",Tahoma,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{color:inherit;font:inherit;accent-color:var(--mint);cursor:pointer;max-width:100%}
+button,select,input[type=date]{border:1px solid var(--line);background:white;border-radius:10px;min-height:40px;padding:6px 13px;font-weight:500;font-size:.9rem}
+button:hover{border-color:#9bb7ac}button[aria-pressed=true],.green{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #e9a238;outline-offset:2px}
+header,.row,.tools,.stamp,.brand,.viewset,.btns,.metric,.badge,.cardtop{display:flex;align-items:center}
+header,.row,.metric,.cardtop{justify-content:space-between;gap:10px}
+header{padding:16px max(3vw,20px);background:white;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font-size:1.3rem;font-weight:700;letter-spacing:-.5px}
+.brand span{font-weight:500;color:var(--mint)}.logo{width:37px;height:37px}
+main{max-width:1560px;margin:auto;padding:22px 3vw 32px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(325px,28%);align-items:start}
+main>*{min-width:0}
+.panel, .scene{border:1px solid var(--line);border-radius:21px;overflow:hidden;background:white}
+.scene{position:relative;background:radial-gradient(ellipse at 54% 45%,#f7faf5 0,#e2eeea 78%,#d7e9e5);isolation:isolate}
+#model{display:block;width:100%;height:clamp(450px,60vh,760px);touch-action:none;cursor:grab;user-select:none}
+#model:active{cursor:grabbing}
+.tools,.stamp,.viewset,.btns{gap:6px}
+.stamp,.viewset,.tools,.hint,#compass{position:absolute}
+.stamp{left:20px;top:19px;pointer-events:none;align-items:start;flex-direction:column;gap:1px}
+#clock{font-size:1.95rem;font-weight:650;line-height:1.16;letter-spacing:-1px}
+#compass{right:13px;top:10px;pointer-events:none}
+.tools{right:15px;bottom:15px;flex-direction:column}
+.tools button,.viewset button,.hint{box-shadow:0 2px 6px #1a46310a}
+.tools button{padding:0;width:39px;font-size:1.28rem;display:grid;place-items:center}
+.viewset{left:15px;bottom:15px;flex-wrap:wrap;max-width:calc(100% - 74px)}
+.viewset button{font-size:.875rem}
+.hint{top:19px;left:50%;transform:translateX(-50%);pointer-events:none;background:#ffffffbc;border-radius:50px;padding:5px 13px;color:var(--soft);font-size:.81rem;white-space:nowrap;transition:opacity .3s}
+.panel{padding:21px}
+.timeline{margin-top:16px;padding:15px 22px 13px}
+.muted,small{color:var(--soft);font-size:.875rem}
+.badge{padding:4px 11px;border-radius:30px;color:#146957;background:var(--pale);gap:6px;font-size:.84rem;white-space:nowrap}
+h1,h2,p{margin:0}h1{font-size:1.1rem}h2{font-size:1.02rem}strong{font-weight:650}
+#total{font-size:clamp(2.65rem,3.8vw,4.1rem);font-weight:680;letter-spacing:-.055em;line-height:1.22}
+.unit{font-size:1.33rem;color:var(--mint);margin-left:8px;font-weight:550}
+.measure{margin:10px 0 4px}.meter{height:8px;border-radius:5px;display:flex;background:#edf2f0;margin-top:9px;overflow:hidden}
+.meter i{display:block;background:var(--mint);height:100%}.meter .back{background:#d98c2a}
+.metric{margin-top:15px;font-size:.95rem}.metric b{white-space:nowrap}
+.key{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:3px;background:var(--mint)}.key.rear{background:#d98c2a;border-radius:100%}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.label{display:block;font-size:.91rem;margin-bottom:6px}
+#date{width:100%;font-size:1rem;min-width:0;color-scheme:light}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 16px}
+.btns button{padding:7px 3px;font-size:.87rem}
+#weather{margin-bottom:0}
+.params{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.params b{font-size:1.22rem;display:block;margin:2px 0}
+.params small{font-size:.84rem}.small{font-size:.81rem;color:var(--soft)}
+summary{cursor:pointer;font-weight:600;font-size:.93rem}
+details p{margin:10px 0;font-size:.875rem;color:var(--soft)}
+input[type=range]{margin:0;width:100%;min-height:26px}
+#play{min-width:90px;display:flex;align-items:center;gap:8px;justify-content:center}
+#play svg{width:14px;height:14px;fill:currentColor}
+#plot{width:100%;height:88px;display:block;touch-action:none;cursor:crosshair}
+#time{display:block;margin:-10px 0 -5px;position:relative}
+.ticks{display:flex;justify-content:space-between;color:var(--soft);font-size:.8rem}
+.ticks button{border:none;background:none;min-height:30px;padding:0;font-size:inherit}
+.ticks button:hover{color:var(--ink);text-decoration:underline}
+#model:fullscreen{background:#e9f1ee;height:100%}
+body.expand .scene{position:fixed;inset:0;z-index:20;border-radius:0}body.expand #model{height:100dvh}body.expand{overflow:hidden}
+@media(min-width:1450px){.panel{padding:25px}}
+@media(max-width:1020px){main{grid-template-columns:minmax(0,1fr) 300px;padding:14px;gap:12px}.panel{padding:16px}.hint{display:none}.viewset{gap:4px;left:10px;bottom:10px}.viewset button{padding:6px 9px}.tools{right:10px;bottom:10px}.stamp{left:13px;top:13px}}
+@media(max-width:800px){main{display:flex;flex-direction:column;gap:10px;padding:10px}main>*{width:100%}header{padding:12px 15px}.brand{font-size:1.08rem;gap:7px}.logo{width:32px;height:32px}header .muted{font-size:.78rem}.scene{border-radius:16px}#model{height:clamp(355px,51svh,560px)}.timeline{margin-top:10px;padding:12px 14px}#plot{height:65px}.power{display:grid;grid-template-columns:1fr 1fr;gap:22px}.power>hr{display:none}.power details{grid-column:1/-1}.viewset button{min-height:40px}#clock{font-size:1.55rem}#compass{right:3px;top:3px}}
+@media(max-width:590px){.power{display:block}.power>hr{display:block;margin:16px 0}.viewset button{font-size:.8rem;padding:5px 8px}header .muted{max-width:130px;text-align:right}.timeline h2{font-size:.95rem}.stamp .muted{font-size:.79rem}.ticks button{font-size:.75rem}#play{min-width:78px;padding:6px 9px}.tools button{width:37px;min-height:37px}.panel{border-radius:16px}.measure{margin-top:5px}#total{font-size:2.4rem}.metric{margin-top:8px}}
+@media(max-width:365px){.viewset button{padding:4px 6px;font-size:.73rem}.brand{font-size:.94rem}header .muted{max-width:102px}}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.flow div{display:flex;flex-direction:column;min-width:0}
+.flow b{font-size:clamp(1rem,1.55vw,1.42rem);letter-spacing:-.02em;line-height:1.35}
+.flow small{font-size:.8rem;line-height:1.5}
+.flow small:first-child{display:flex;align-items:center;gap:6px}
+.flow small:first-child:before{content:'';background:var(--series);width:10px;height:4px;border-radius:5px}
+#plot{height:115px}
+#socPlot{width:100%;height:51px;display:block;touch-action:none;cursor:crosshair}
+#flowStatus{font-size:.88rem;padding:9px 12px;background:#eef6f2;border-radius:10px;display:flex;gap:3px 15px;flex-wrap:wrap;justify-content:space-between}
+#flowStatus.isgrid{background:#fff1e2;color:#873b15}
+.balance{margin-top:14px}
+.balance p{margin-top:8px}
+.balance .row{flex-wrap:wrap}
+.balance .measure{margin:0}
+.balance .measure b{font-size:1.35rem}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 0}
+.facts b,.facts small{display:block}
+.facts b{font-size:1.15rem}
+.facts small{font-size:.83rem}
+.schedule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.schedule label{font-size:.88rem;align-self:end;min-width:0}
+.schedule input,.schedule select{font-size:1rem;width:100%;margin-top:4px;min-height:42px;border:1px solid #c7d8d2;border-radius:9px;padding:6px 9px;background:white;min-width:0}
+.schedule input:invalid{border-color:#bd4a30}
+.schedule input[type=time]{appearance:none;-webkit-appearance:none}
+#controlBlock h2{margin:0 0 9px}
+label.switch{display:flex;align-items:center;gap:9px;font-weight:600;cursor:pointer}
+.switch input{width:20px;height:20px;margin:0}
+#controlBlock .switch{margin:14px 0 8px}
+#controlBlock hr,.balance hr{margin:16px 0}
+#controlBlock .row,.balance .row{flex-wrap:wrap}
+#controlBlock .row button{font-size:.85rem}
+#compare{width:100%;border-collapse:collapse;margin:8px 0;font-size:.92rem}
+#compare th,#compare td{text-align:right;padding:10px 4px;border-bottom:1px solid var(--line)}
+#compare th{font-size:.815rem;color:var(--soft);font-weight:500;vertical-align:bottom}
+#compare th:first-child,#compare td:first-child{text-align:left}
+#compare tr.selected{background:var(--pale);font-weight:650}
+#compare button{font-size:.875rem;padding:6px 9px;white-space:nowrap;background:transparent;border:1px solid #c7dad2}
+#compare .selected button{background:var(--ink);color:white}
+#compare button:hover{border-color:var(--mint)}
+#model{height:clamp(385px,51vh,670px)}
+#stampEnergy{font-size:.83rem;font-weight:600;padding:3px 9px;border-radius:8px;background:#fffffff2;margin-top:4px;color:var(--ink)}
+#timeNow{font-size:.94rem;font-weight:600}
+#floatW{font-variant-numeric:tabular-nums}
+#controlBlock{grid-column:1/-1}
+#periods{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#periods button{font-size:.82rem;min-height:32px;padding:4px 9px}
+#periods:empty{display:none}
+#peakAt{white-space:normal}
+.power{padding:18px}
+#resetPower{padding:4px 8px}
+@media(max-width:1020px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.facts b{font-size:1rem}.power{padding:14px}}
+@media(max-width:800px){#model{height:clamp(345px,46svh,560px)}#plot{height:85px}#socPlot{height:38px}.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.timeline{margin-top:10px}.balance{margin-top:10px}.balance,.power{padding:15px}#controlBlock{border-top:1px solid var(--line);padding-top:14px}.hint{display:none}}
+@media(max-width:590px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}.flow b{font-size:1.12rem}.flow small{font-size:.79rem}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}#controlBlock{border-top:none;padding-top:0}#compare td,#compare th{padding:8px 2px;font-size:.8rem}#compare button{font-size:.785rem;padding:4px 6px}.schedule{gap:10px}.stamp{left:10px;top:10px}#stampEnergy{font-size:.77rem}.balance h2,.timeline h2{font-size:.97rem}.ticks button{font-size:.74rem}.balance .measure b{font-size:1.12rem}}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:9px}
+.links a,.instant a{font-size:.86rem;text-underline-offset:4px;color:#006353}
+.instant{background:var(--pale);padding:12px 14px;border-radius:12px;margin-top:14px}
+.instant .row{font-size:.88rem;gap:3px 8px;margin-bottom:4px}
+#timeGraph,#date,#controlBlock{scroll-margin-top:14px}
+</style>
+<header><div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#123e37" rx="12"/><circle cx="26" cy="12" r="5" fill="#ffbc4f"/><path d="M5 24L17 14L29 24M10 22V31H24V22M29 22L35 27" fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="2.4"/></svg><div>Momo Solar <span>360°</span></div></div><div class="muted">โซลาร์บ้าน · 6.5 kWp</div></header>
+<main>
+<div>
+<section class="scene">
+<canvas id="model" aria-label="บ้านจำลองสามมิติ ใช้ปุ่มลูกศรหมุนและปรับมุม ปุ่มบวกลบเพื่อซูม" tabindex="0"></canvas>
+<div class="stamp"><div id="clock">10:00</div><div id="dayText" class="muted"></div><div id="floatW" style="margin-top:5px;background:#173c38;color:white;padding:4px 10px;border-radius:9px;font-size:.9rem"></div><div id="stampEnergy"></div></div>
+<div class="hint" id="hint">ลากเพื่อหมุน 360° · เลื่อนหรือจีบเพื่อซูม</div>
+<canvas id="compass" width="180" height="180" style="width:86px;height:86px" aria-label="เข็มทิศ"></canvas>
+<div class="viewset" id="views"><button data-v="main" aria-pressed="true">มุมโดรน</button><button data-v="front">หน้าบ้าน</button><button data-v="rear">หลังบ้าน</button><button data-v="up">มุมบน</button></div>
+<div class="tools"><button id="expand" title="ขยายภาพ" aria-label="ขยายภาพ"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 7V2H7M13 2H18V7M2 13V18H7M13 18H18V13"/></svg></button><button id="plus" aria-label="ซูมเข้า">+</button><button id="minus" aria-label="ซูมออก">−</button><button id="reset" title="คืนมุมเริ่มต้น" aria-label="คืนมุมเริ่มต้น">↺</button></div>
+</section>
+<section class="timeline panel" id="timeGraph">
+<div class="row"><div><h2>ไฟบ้าน 24 ชั่วโมง · <span id="timeNow"></span></h2><div class="small" id="daylight"></div></div><button class="green" id="play"><svg viewBox="0 0 14 14"><path id="symbol" d="M2 1L13 7L2 13Z"/></svg><span id="playText">เล่น</span></button></div>
+<div class="flow" aria-live="off">
+<div style="--series:#078977"><small>โซลาร์</small><b id="pvNow"></b></div>
+<div style="--series:#385880"><small>ใช้รวม</small><b id="loadNow"></b></div>
+<div style="--series:#c35726"><small>ซื้อจาก PEA</small><b id="gridNow"></b></div>
+<div style="--series:#8052ad"><small>แบตบ้าน</small><b id="socNow"></b></div>
+</div>
+<div id="flowStatus"><strong id="battNow"></strong><span id="surplusNow"></span></div>
+<canvas id="plot" aria-label="กำลังไฟโซลาร์ สีเขียว การใช้งานรวม สีน้ำเงิน ไฟที่ซื้อจากการไฟฟ้า สีส้ม"></canvas>
+<div class="row small"><span>แบตบ้าน · 0–100%</span><span id="floorLabel"></span></div>
+<canvas id="socPlot" aria-label="เปอร์เซ็นต์แบตบ้านตลอดวัน เส้นประคือระดับสำรอง"></canvas>
+<input aria-label="เวลาไทย" id="time" type="range" min="0" max="1439" value="600" step="1">
+<div class="ticks" id="ticks"></div>
+<div id="parts" class="small"></div><div class="links"><a href="#controlBlock">ปรับแบต แอร์ และรถ</a><a href="#date">เลือกวันและสภาพฟ้า</a></div>
+</section>
+<section class="panel balance">
+<div class="row"><h2>สรุปทั้งวัน</h2><span class="measure">ซื้อไฟ <b id="dailyGrid"></b> หน่วย</span></div>
+<div class="facts">
+<div><small>โซลาร์ผลิตได้</small><b id="dailyPv"></b></div><div><small>ใช้รวมทั้งบ้าน</small><b id="dailyLoad"></b></div><div><small>ไฟส่วนเกิน</small><b id="dailySpill"></b></div>
+<div><small>แอร์</small><b id="dailyAC"></b></div><div><small>ชาร์จรถ EV</small><b id="dailyCar"></b></div><div><small>แบตสิ้นวัน</small><b id="dailyEnd"></b></div>
+</div>
+<div class="small" id="battInfo"></div>
+<hr>
+<div class="row"><h2>ช่วงที่ซื้อไฟจาก PEA</h2><span id="upto" class="small"></span></div>
+<div id="periods"></div>
+<div class="small" id="periodTip"></div>
+<hr>
+<div class="row"><h2>ลองเปลี่ยนเวลาชาร์จรถ EV</h2><span class="small" id="chargeAmount"></span></div>
+<table id="compare">
+<thead><tr><th>เริ่มชาร์จ</th><th>ซื้อไฟ<br>หน่วย</th><th>ไฟส่วนเกิน<br>หน่วย</th><th>แบตบ้าน<br>สิ้นวัน</th></tr></thead>
+<tbody id="cases"></tbody></table>
+<p class="small">เลือกแถวเพื่อใช้เวลานั้นในแบบจำลอง ทุกแถวเริ่มด้วยแบตบ้านเท่ากัน ดูไฟที่ซื้อคู่กับแบตคงเหลือ เพราะบางช่วงอาจใช้พลังงานสะสมมากกว่า</p>
+<p class="small">1 หน่วย = 1 kWh · ไฟส่วนเกินคือไฟที่เหลือจากการใช้งานและชาร์จแบตบ้าน ยังไม่ได้หักออกจากยอดซื้อไฟ</p>
+</section>
+</div>
+<aside class="power panel">
+<div>
+<div class="cardtop"><h1>กำลังผลิต AC</h1><span class="badge">ค่าจำลอง</span></div>
+<div class="measure"><output id="total">0</output><span class="unit">W</span></div>
+<div class="small">แผง 6.5 kWp · อินเวอร์เตอร์ 6 kW</div>
+<div class="meter"><i id="frontBar"></i><i class="back" id="rearBar"></i></div>
+<div class="metric"><span><i class="key"></i>หน้าบ้าน <small>79°</small></span><b id="frontVal"></b></div>
+<div class="metric"><span><i class="key rear"></i>หลังบ้าน <small>259°</small></span><b id="rearVal"></b></div>
+<hr>
+<div class="params"><div><small>พลังงานทั้งวัน</small><b id="energy"></b></div><div><small id="peakAt">สูงสุด</small><b id="peakW"></b></div></div>
+</div>
+<hr>
+<div>
+<label class="label" for="date">วันที่จำลอง</label><input type="date" id="date" min="2000-01-01" max="2099-12-31" value="2026-12-19">
+<div class="btns" id="dates"><button data-date="now">วันนี้</button><button data-date="06-21">21 มิ.ย.</button><button data-date="12-21">21 ธ.ค.</button></div>
+<span class="label">สภาพท้องฟ้าสมมติ</span>
+<div class="btns" id="weather"><button data-w="0" aria-pressed="true">ฟ้าโปร่ง</button><button data-w="1">เมฆบาง</button><button data-w="2">เมฆมาก</button></div>
+<hr>
+<div class="row"><label for="tilt">ความเอียงของแผง</label><b id="degrees">20°</b></div>
+<input type="range" id="tilt" min="5" max="35" value="20">
+<div class="row muted"><span>มุมสูงดวงอาทิตย์</span><b id="elev"></b></div>
+<div class="row muted"><span>มุมทิศดวงอาทิตย์</span><b id="az"></b></div>
+<div class="row" style="margin-top:12px"><label for="showPath">แสดงเส้นทางดวงอาทิตย์</label><input id="showPath" type="checkbox" checked style="width:20px;height:20px"></div>
+</div>
+<hr>
+<section id="controlBlock">
+<div class="row"><h2>จำลองการใช้ไฟ</h2><button id="resetPower">คืนค่าเริ่มต้น</button></div>
+<p class="small">แก้ตัวเลขเพื่อคำนวณใหม่ทันที</p>
+<label class="switch"><input type="checkbox" id="carOn" checked>ชาร์จรถ EV</label>
+<div class="schedule">
+<label>กำลังที่ปลั๊ก (W)<input type="number" id="evW" min="0" max="22000" step="any" value="2000"></label>
+<label>เริ่มชาร์จ<input id="evStart" type="time" value="10:00"></label>
+<label>ระยะเวลา (ชม.)<input type="number" id="evH" min="0" max="24" step="any" value="6"></label>
+<label>สิ้นสุดโดยประมาณ<output id="evEnd" style="display:block;min-height:42px;padding:9px 0"></output></label>
+</div>
+<label class="switch"><input id="acOn" type="checkbox" checked>แอร์</label>
+<div class="schedule">
+<label>กำลังเฉลี่ย (W)<input type="number" id="acW" min="0" max="15000" step="any" value="800"></label>
+<label>เวลาเปิด<input id="acStart" type="time" value="08:00"></label>
+<label>เวลาเปิดรวม (ชม.)<input type="number" id="acH" min="0" max="24" step="any" value="16"></label>
+<label>เวลาปิด<output id="acEnd" style="display:block;min-height:42px;padding:9px 0"></output></label>
+</div>
+<hr>
+<h2>บ้านและแบตเตอรี่</h2>
+<div class="schedule">
+<label>เครื่องใช้อื่น (W)<input type="number" id="base" min="0" max="20000" step="any" value="350"></label>
+<label>ความจุ (kWh)<input type="number" id="cap" min="0.1" max="200" step="any" value="16.07"></label>
+<label>แบต ณ 00:00 (%)<input type="number" id="startSOC" min="0" max="100" step="any" value="50"></label>
+<label>สำรองไว้ (%)<input type="number" id="reserve" min="0" max="100" step="any" value="10"></label>
+<label>ชาร์จสูงสุด (W)<input type="number" id="inMax" min="0" max="20000" step="any" value="5000"></label>
+<label>จ่ายสูงสุด (W)<input type="number" id="outMax" min="0" max="20000" step="any" value="5000"></label>
+</div>
+<div class="instant">
+<div class="row"><small>ซื้อไฟ ณ เวลาที่เลือก</small><strong id="quickW"></strong></div>
+<div class="row"><small>ซื้อไฟทั้งวัน</small><strong id="quickBuy"></strong></div>
+<div class="row"><small>แบตบ้านสิ้นวัน</small><strong id="quickEnd"></strong></div>
+<a href="#timeGraph">กลับไปดูกราฟ 24 ชั่วโมง</a>
+</div>
+<p class="small" id="configNote" role="status" style="margin-top:10px"></p>
+</section>
+<hr>
+<details><summary>ที่มาและข้อจำกัดของค่าจำลอง</summary>
+<p>บ้านและแนวหลังคาจำลองจากรูปถ่ายและภาพดาวเทียม สัดส่วนอาคาร ต้นไม้ รถ และความสูงเป็นภาพประกอบ ใช้ตำแหน่งโดยประมาณในภาคกลางของไทย เวลาไทย UTC+7</p>
+<p>สมมติแผงฝั่งละ 3,250 Wp วางตามหลังคา 5 แผงต่อฝั่ง มุมเอียงเริ่มต้น 20° ปรับพร้อมกันได้ กำลังไฟรวมหลังแปลงเป็น AC จำกัดที่ 6,000 W ตัวเลขแต่ละฝั่งจัดสรรตามสัดส่วนไฟ DC ที่คำนวณได้</p>
+<p>ใช้ตำแหน่งดวงอาทิตย์ตามแนวทาง NOAA และแบบจำลองฟ้าโปร่ง Ineichen–Perez ที่ระดับน้ำทะเล ค่า Linke 4.5 แสงกระจายแบบสม่ำเสมอและการสะท้อนพื้น 20% เมฆบางและเมฆมากลดรังสีรวมแนวราบเหลือ 70% และ 30% โดยประมาณ</p>
+<p>คำนวณกำลังตามแนวทาง PVWatts สมมติอากาศ 32°C, NOCT 45°C, สัมประสิทธิ์ −0.35%/°C การสูญเสียระบบ 8% และประสิทธิภาพแปลงไฟ 97% คำนวณพลังงานทุก 1 นาที</p>
+<p>ค่าประเมินตามสภาพที่เลือก ไม่ได้เชื่อม SolisCloud ไม่รวมผลของเงาบังเฉพาะจุดหรือข้อจำกัดการส่งไฟย้อน เงาในภาพมีไว้แสดงทิศทางแดด</p>
+<p>จำลองไฟฝั่ง AC โดยใช้โซลาร์จ่ายบ้านก่อน ส่วนเกินชาร์จแบต เมื่อไม่พอใช้แบตจนถึงระดับสำรองแล้วจึงซื้อไฟจาก PEA กำลังรวมที่จ่ายจากโซลาร์และแบตไม่เกิน 6 kW สมมติประสิทธิภาพชาร์จและจ่ายแบตอย่างละ 95% ไม่มีการชาร์จแบตบ้านจาก PEA</p>
+<p>ตัวเลขไฟชาร์จรถเป็นพลังงานที่ปลั๊ก สมมติรถรับไฟได้ตลอดช่วงที่ตั้งไว้ ไม่มีการจำลองระดับแบตรถหรือการหยุดเมื่อเต็ม ค่าแอร์เป็นกำลังเฉลี่ยในช่วงเปิด เครื่องใช้อื่นคงที่ตลอด 24 ชั่วโมง</p>
+<p>สถานะแบตและไฟสะสมแสดงที่ต้นนาที กำลังไฟแสดงสำหรับนาทีนั้น สรุปสิ้นวันรวมถึงสิ้นนาที 23:59 น. เมื่อเปลี่ยนวันที่จะเริ่มจากเปอร์เซ็นต์เดิมที่ตั้งไว้</p></details>
+</aside>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const rad=Math.PI/180,sin=a=>Math.sin(a*rad),cos=a=>Math.cos(a*rad),tan=a=>Math.tan(a*rad),deg=a=>a/rad,wrap=a=>(a+360)%360
+const lat=14.0,lon=100.5, bearing=79,clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
+const fmt=x=>Math.round(x).toLocaleString('en-US'),pad=x=>('0'+x).slice(-2),clock=t=>pad(Math.floor(Math.round(t)/60))+':'+pad(Math.round(t)%60)
+let date='2026-12-19',t=600,beta=20,weather=0,azim=-41,pitch=38,zoom=1,track=true
+function sun(t){
+ const T=((Date.parse(date)/86400000+2440587.5+(t-420)/1440)-2451545)/36525
+ const L=(280.46646+T*(36000.76983+.0003032*T))%360,M=357.52911+T*(35999.05029-.0001537*T),e=.016708634-T*(.000042037+.0000001267*T)
+ const C=sin(M)*(1.914602-T*(.004817+.000014*T))+sin(2*M)*(.019993-.000101*T)+sin(3*M)*.000289,om=125.04-1934.136*T
+ const lambda=L+C-.00569-.00478*sin(om),eps=23+(26+(21.448-T*(46.815+T*(.00059-.001813*T)))/60)/60+.00256*cos(om)
+ const y=tan(eps/2)**2,eq=4*deg(y*sin(2*L)-2*e*sin(M)+4*e*y*sin(M)*cos(2*L)-.5*y*y*sin(4*L)-1.25*e*e*sin(2*M))
+ const dec=deg(Math.asin(sin(eps)*sin(lambda))),h=(t+eq+4*lon-420)/4-180
+ const east=-cos(dec)*sin(h),north=cos(lat)*sin(dec)-sin(lat)*cos(dec)*cos(h),z=sin(lat)*sin(dec)+cos(lat)*cos(dec)*cos(h)
+ return {az:wrap(deg(Math.atan2(east,north))),alt:deg(Math.asin(z)),z,east,north,h}
+}
+function watts(m){
+ const p=sun(m),z=p.z
+ if(z<=0)return {a:0,b:0,w:0,p}
+ const n=(Date.parse(date)-Date.parse(date.slice(0,4)+'-01-01'))/86400000+1
+ const E=1361*(1+.033*cos(360*n/365)),air=1/(z+.50572*(p.alt+6.07995)**-1.6364),TL=4.5
+ const clear=.868*E*z*Math.exp(-.0387*air*TL)
+ const ghi=clear*[1,.7,.3][weather],dni=Math.min(clear/z,.827*E*Math.exp(-.09*air*(TL-1)),clear/z*(1-(.1-.2*Math.exp(-TL))/(.1+.882)))*[1,.43,.04][weather]
+ const diffuse=Math.max(0,ghi-dni*z)
+ function part(dir){
+ const beam=Math.max(0,z*cos(beta)+sin(beta)*cos(p.alt)*cos(p.az-dir))
+ const g=beam*dni+diffuse*(1+cos(beta))*.5+ghi*.1*(1-cos(beta))
+ const Tc=32+25*g/800
+ return 3250*g/1000*(1-.0035*(Tc-25))*.92*.97
+ }
+ const f=part(79),r=part(259),w=Math.round(Math.min(6000,f+r)),a=Math.round(f/(f+r||1)*w)
+ return {a,b:w-a,w,p}
+}
+let curve=[],rise=0,set=0,dayRun,opts
+const minutes=x=>{let [h,m]=x.split(':');return Number(h)*60+Number(m)}
+const period=(m,start,len)=>(m-start+1440)%1440<len
+const unit=v=>v.toFixed(2)+' kWh',power=v=>fmt(v)+' W'
+const show=(id,x)=>$(id).textContent=x
+function config(){
+ let o={}
+ for(let k of ['evW','evH','acW','acH','base','cap','startSOC','reserve','inMax','outMax']){
+ const node=$(k)
+ if(!node.value||!Number.isFinite(+node.value)||+node.value<+node.min||+node.value>+node.max)return null
+ o[k]=+node.value
+ }
+ if(!$('evStart').value||!$('acStart').value)return null
+ o.evStart=minutes($('evStart').value);o.acStart=minutes($('acStart').value)
+ o.acLen=Math.round(60*o.acH);o.evLen=Math.round(60*o.evH)
+ o.evOn=$('carOn').checked;o.acOn=$('acOn').checked
+ return o
+}
+function simulate(o,save=true){
+ const wh=o.cap*1000,low=wh*o.reserve/100,eff=.95
+ let e=wh*o.startSOC/100,rows=[],spans=[],total=0,purchased=0,spillTotal=0,car=0,ac=0,atFloor=e<=low?0:null,full=e>=wh?0:null
+ for(let m=0;m<1440;m++){
+ const pv=curve[m],cool=o.acOn&&period(m,o.acStart,o.acLen)?o.acW:0,ev=o.evOn&&period(m,o.evStart,o.evLen)?o.evW:0
+ const load=o.base+cool+ev,net=pv-load
+ const charge=Math.min(Math.max(net,0),o.inMax,Math.max(0,(wh-e)*60/eff))
+ const draw=Math.min(Math.max(-net,0),o.outMax,Math.max(0,6000-pv),Math.max(0,(e-low)*eff*60))
+ const grid=Math.max(0,-net-draw),surplus=Math.max(0,net-charge)
+ if(save){
+ rows.push({pv,cool,ev,load,grid,charge,draw,surplus,soc:e*100/wh,energy:e/1000,bought:purchased})
+ if(grid>.00001){
+ let last=spans.at(-1)
+ if(!last||last.end!==m){last={start:m,end:m,kwh:0};spans.push(last)}
+ last.end=m+1;last.kwh+=grid/60000
+ }
+ }
+ e=clamp(e+(charge*eff-draw/eff)/60,0,wh)
+ if(e<=low+1e-7&&atFloor===null)atFloor=m+(grid>.00001?0:1)
+ if(e>=wh-1e-7&&full===null)full=m+1
+ total+=load/60000;purchased+=grid/60000;spillTotal+=surplus/60000;ac+=cool/60000;car+=ev/60000
+ }
+ return {rows,total,purchased,spillTotal,car,ac,end:e*100/wh,atFloor,full,spans}
+}
+function endOf(start,len,on){return !on?'ปิด':len===1440?'ตลอดวัน':start+len===1440?'24:00':clock((start+len)%1440)+(start+len>1440?' (+1 วัน)':'')}
+function recalc(){
+ const fresh=config()
+ if(!fresh)show('configNote','กรุณาใส่ค่าให้ครบและอยู่ในช่วงที่กำหนด ผลด้านบนยังใช้ค่าก่อนหน้า')
+ else{
+ opts=fresh
+ show('configNote',(opts.startSOC<opts.reserve?'แบตเริ่มต่ำกว่าระดับสำรอง จะรอให้ชาร์จเกินระดับนี้ก่อนจ่ายไฟ ':'')+'ตารางใช้ไฟซ้ำทุกวัน ถ้าข้ามเที่ยงคืนจะรวมช่วงเช้ามืดจากรอบก่อนด้วย')
+ }
+ if(!opts)return
+ const o=opts
+ show('acEnd',endOf(o.acStart,o.acLen,o.acOn));show('evEnd',endOf(o.evStart,o.evLen,o.evOn))
+ dayRun=simulate(o)
+ const r=dayRun
+ show('quickBuy',r.purchased.toFixed(2)+' หน่วย');show('quickEnd',r.end.toFixed(1)+'%');show('dailyGrid',r.purchased.toFixed(2));show('dailyLoad',unit(r.total));show('dailySpill',unit(r.spillTotal))
+ show('dailyAC',unit(r.ac));show('dailyCar',unit(r.car));show('dailyEnd',r.end.toFixed(1)+'%')
+ show('floorLabel','สำรอง '+o.reserve+'%')
+ const first=r.atFloor===null?'แบตสูงกว่าระดับสำรองตลอดวัน':r.atFloor===0?'เริ่มวันอยู่ที่หรือต่ำกว่าระดับสำรอง':'แตะระดับสำรองครั้งแรกประมาณ '+clock(r.atFloor)+' น.'
+ show('battInfo',first+' · '+(r.full===null?'แบตไม่ถึง 100%':r.full===0?'เริ่มวันแบตเต็ม':'แบตเต็มครั้งแรกประมาณ '+clock(r.full)+' น.'))
+ $('periods').replaceChildren()
+ for(const x of r.spans){
+ const b=document.createElement('button');b.textContent=clock(x.start)+'–'+clock(x.end)+' · '+(x.kwh<.005?'<0.01':x.kwh.toFixed(2))+' หน่วย'
+ b.onclick=()=>{stop();t=x.start;update()};$('periods').append(b)
+ }
+ show('periodTip',r.spans.length?'กดช่วงเวลาเพื่อดูนาทีแรกที่เริ่มซื้อไฟ':'ไม่มีการซื้อไฟจาก PEA ในวันนี้ตามสมมติฐานที่เลือก')
+ show('chargeAmount',power(o.evW)+' × '+Number((o.evLen/60).toFixed(2))+' ชม.')
+ $('cases').replaceChildren()
+ for(let start of new Set([null,600,1080,1320,o.evStart])){
+ const selected=start===null?!o.evOn:o.evOn&&start===o.evStart
+ const q=selected?r:simulate({...o,evOn:start!==null,evStart:start??o.evStart},false)
+ const tr=document.createElement('tr'),cell=document.createElement('td'),btn=document.createElement('button')
+ btn.textContent=start===null?'ไม่ชาร์จ':clock(start)+' น.'
+ if(selected)tr.className='selected'
+ btn.setAttribute('aria-pressed',String(selected))
+ btn.onclick=()=>{stop();$('carOn').checked=start!==null;if(start!==null){$('evStart').value=clock(start);t=start}recalc();update()}
+ cell.append(btn);tr.append(cell)
+ for(let str of [q.purchased.toFixed(2),q.spillTotal.toFixed(2),q.end.toFixed(1)+'%']){let td=document.createElement('td');td.textContent=str;tr.append(td)}
+ $('cases').append(tr)
+ }
+}
+function daily(){
+ let sum=0,peak=0,at=0;curve=[]
+ for(let i=0;i<1440;i++){let w=(i<300||i>1140)?0:watts(i).w;curve.push(w);sum+=w/60000;if(w>peak){peak=w;at=i}}
+ rise=300;set=1140;while(rise<700&&sun(rise).alt<-.833)rise++;while(set>800&&sun(set).alt<-.833)set--
+ show('daylight','ขึ้น '+clock(rise)+'  ·  ตก '+clock(set)+' น.')
+ show('peakAt','สูงสุดราว '+clock(at)+' น.')
+ show('peakW',power(peak));show('energy',unit(sum));show('dailyPv',unit(sum))
+ show('dayText',new Date(date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'}))
+ show('degrees',beta+'°');recalc()
+}
+function live(){
+ let r=dayRun.rows[t]
+ show('pvNow',power(r.pv));show('loadNow',power(r.load));show('gridNow',power(r.grid));show('socNow',r.soc.toFixed(1)+'%')
+ show('stampEnergy','แบต '+r.soc.toFixed(1)+'% · PEA '+power(r.grid))
+ show('battNow',r.draw>.0001?'แบตจ่าย '+power(r.draw):r.charge>.0001?'ชาร์จแบต '+power(r.charge):'แบตพัก')
+ show('surplusNow',r.surplus>.0001?'ไฟส่วนเกิน '+power(r.surplus):'พลังงานในแบต '+unit(r.energy))
+ $('flowStatus').classList.toggle('isgrid',r.grid>.0001)
+ show('parts','บ้าน '+power(opts.base)+' · แอร์ '+power(r.cool)+' · รถ EV '+power(r.ev))
+ show('quickW',power(r.grid)+' เวลา '+clock(t));show('upto','สะสมถึง '+clock(t)+' น. '+r.bought.toFixed(2)+' หน่วย')
+ show('timeNow',clock(t)+' น.')
+ $('time').setAttribute('aria-valuetext',clock(t)+' น. โซลาร์ '+power(r.pv)+' ซื้อไฟ '+power(r.grid)+' แบต '+r.soc.toFixed(1)+'%')
+}
+function plot(){
+ if(!dayRun)return
+ let rows=dayRun.rows,maxP=Math.max(1000,...rows.map(r=>Math.max(r.pv,r.load)))
+ for(let [c,soc] of [[graph,false],[$('socPlot'),true]]){
+ let [W,H]=size(c,2),g=c.getContext('2d'),X=i=>16+(W-32)*i/1439,Y=w=>H-10-w*(H-20)/(soc?100:maxP)
+ g.clearRect(0,0,W,H)
+ g.lineWidth=1.5;g.strokeStyle='#dbe6e1';g.beginPath()
+ for(let i=0;i<=1440;i+=240){g.moveTo(X(i),0);g.lineTo(X(i),H-7)}
+ g.moveTo(X(0),H-9);g.lineTo(X(1439),H-9);g.stroke()
+ if(soc){g.strokeStyle='#947999';g.setLineDash([7,5]);g.beginPath();g.moveTo(16,Y(opts.reserve));g.lineTo(W-16,Y(opts.reserve));g.stroke();g.setLineDash([])}
+ let series=soc?[['soc','#8052ad']]:[['pv','#078977'],['load','#385880'],['grid','#c35726']]
+ for(let [k,col] of series){
+ g.beginPath();g.moveTo(X(0),Y(rows[0][k]));for(let i=1;i<1440;i++)g.lineTo(X(i),Y(rows[i][k]))
+ g.lineWidth=3.8;g.strokeStyle=col;g.stroke()
+ if(k!=='load'){g.lineTo(X(1439),H-9);g.lineTo(X(0),H-9);g.closePath();g.fillStyle=col+'20';g.fill()}
+ }
+ let x=X(t);g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.strokeStyle='#284440';g.lineWidth=2.5;g.stroke()
+ for(let [k,col] of series){g.beginPath();g.arc(x,Y(rows[t][k]),7.5,0,7);g.fillStyle=col;g.fill();g.strokeStyle='#fff';g.stroke()}
+ }
+}
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mult=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+const rgb=c=>[c>>16,c>>8&255,c&255]
+let faces=[],seed=1
+function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function face(c,...v){let n=cross(sub(v[1],v[0]),sub(v[2],v[0]));faces.push({v,n:mult(n,1/(Math.hypot(...n)||1)),c:rgb(c)})}
+function cube(c,x,y,z,w,d,h){
+ let a=[x-w/2,y-d/2,z],b=[x+w/2,y-d/2,z],e=[x+w/2,y+d/2,z],f=[x-w/2,y+d/2,z]
+ let [A,B,E,F]=[a,b,e,f].map(p=>add(p,[0,0,h]))
+ face(c,A,B,E,F);face(c,a,b,B,A);face(c,b,e,E,B);face(c,e,f,F,E);face(c,f,a,A,F);face(c,f,e,b,a)
+}
+function ball(c,x,y,z,w,d,h,k=8,l=5){
+ function q(i,j){let a=i*360/k,b=180*j/l-90;return [x+w*cos(a)*cos(b),y+d*sin(a)*cos(b),z+h*sin(b)]}
+ for(let j=0;j<l;j++)for(let i=0;i<k;i++){
+ let a=q(i,j),b=q(i+1,j),e=q(i+1,j+1),f=q(i,j+1)
+ if(j===0)face(c,a,e,f);else if(j===l-1)face(c,a,b,e);else face(c,a,b,e,f)
+ }
+}
+const chalk=0xf9f8eb,wall=0xe2e4dd,trim=0xc18a52,wood=0xdfa264,glaze=0x345959,steel=0x53606c,tile=0x697787,pale=0x99a4ad,ink=0x203746
+function house(){
+ faces=[];seed=700
+ cube(0x93ae96,1,-2,-.56,22,17,.57)
+ cube(0xa6c576,-.4,-.58,0,18.9,13.65,.06)
+ cube(0xc4ccc7,1,-9.1,.04,22,2.8,.045);cube(0xc4ccc7,10.52,-.7,.04,2.96,14.1,.045)
+ for(let i=0;i<22;i++)cube(0xe5e5d9,i-9.5,-7.57,.07,.975,.47,.08)
+ for(let i=0;i<14;i++)cube(0xe5e5d9,9.04,i-7,.07,.47,.97,.08)
+ cube(0xdadacf,-3.66,-4.65,.08,6.36,6.1,.09)
+ for(let i=0;i<6;i++)cube(0xe2e1ce,1.1,-7+i*.59,.07,1.46,.51,.08)
+ cube(wall,0,1.4,.11,13.52,4.8,6.14)
+ cube(wall,3.25,-2.25,.11,7,2.9,6.14)
+ cube(wall,0,-2.47,3.11,13.56,2.46,3.13)
+ cube(chalk,-.21,-3.95,3.04,13.37,.78,.23)
+ cube(0xc6cec9,-3.56,-.99,.17,6.04,.21,2.85)
+ for(let x of [-6.53,-.32])cube(wall,x,-3.53,.14,.36,.46,3.04)
+ function win(x,y,z,w,h,dir=-1){
+  cube(chalk,x,y,z,w,.13,h)
+  cube(glaze,x,y+dir*.074,z+.085,w-.15,.045,h-.17)
+  cube(chalk,x+w*.19,y+dir*.107,z,.065,.042,h)
+  for(let j of [.33,.67])cube(chalk,x,y+dir*.11,z+h*j,w,.04,.046)
+ }
+ win(-3.2,-3.73,3.77,2.5,1.78);win(.34,-3.73,3.77,2.9,1.78);win(1.46,-3.74,.29,3.07,2.32);win(3.72,-3.74,.49,1.27,1.94)
+ for(let x of [-4.1,0,4.24]){win(x,3.85,3.9,1.94,1.36,1);win(x,3.85,.95,1.66,1.49,1)}
+ for(let s of [-1,1])for(let y of [-2.25,1.6])for(let z of [1.05,4.18]){
+ if(z<2&&s<0&&y<0)continue
+ cube(chalk,s*6.79,y,z,.09,1.42,1.12);cube(glaze,s*6.85,y,z+.09,.05,1.27,.94);cube(chalk,s*6.89,y,z,.04,.045,1.08)}
+ for(let x of [-1.31,2.06])cube(trim,x,-3.78,3.25,.12,.26,2.95)
+ for(let i=0;i<18;i++)cube(wood,2.75+i*.182,-3.78,3.76,.172,.13,1.89)
+ for(let [x,z] of [[-5.65,3.26],[5.35,.28]]){
+ cube(0x947556,x,-3.78,z,1.74,.08,2.55)
+ for(let i=0;i<=9;i++)cube(wood,x-.86+i*.19,-3.87,z,.06,.11,2.55)
+ for(let i=0;i<=13;i++)cube(wood,x,-3.87,z+i*.194,1.76,.12,.062)}
+ for(let i=0;i<7;i++)cube(tile,3.03,-3.82-i*.14,2.95-i*.054,6.95,.16,.1)
+ cube(chalk,1.31,-4.11,.15,2.97,.81,.17)
+ const peak=6.26+4.34*tan(beta)
+ for(let s of [-1,1]){
+  face(steel,[7*s,-4.34,6.17],[7*s,4.34,6.17],[7*s,0,peak])
+  cube(trim,0,s*4.27,6.06,14.48,.17,.23)
+  const point=(x,d,h)=>[x,s*d,peak-d*tan(beta)+h]
+  function plane(c,x,y,w,h,d){
+   let q=[point(x,y,d),point(x+w,y,d),point(x+w,y+h,d),point(x,y+h,d)]
+   if(s<0)q.reverse();face(c,...q)
+  }
+  plane(tile,-7.3,0,14.6,4.38,0)
+  for(let j=0;j<82;j++)plane(0x81909b,-7.28+j*.178,0,.059,4.38,.014)
+  for(let j=1;j<14;j++)plane(steel,-7.3,j*.31,14.6,.026,.024)
+  for(let j=0;j<5;j++){
+   let x=-6.57+j*1.31,w=1.295,y=.65,d=2.42*cos(beta)
+   plane(pale,x,y,w,d,.127);plane(0x112945,x+.029,y+.032,w-.058,d-.064,.146)
+   for(let k=1;k<12;k++)plane(k===6?0x99b7ce:0x3d5d7c,x+.025,y+k*d/12,w-.05,k===6?.029:.011,.16)
+   for(let k=1;k<6;k++)plane(0x375577,x+k*w/6,y+.023,.013,d-.05,.157)
+   plane(s===-1?0x00af8e:0xf4a337,x,y+d-.056,w,.054,.167)
+  }
+ }
+ cube(pale,0,0,peak-.05,14.68,.19,.15)
+ function car(x,color){
+ cube(ink,x,-3.48,.31,1.87,4.35,.5);cube(color,x,-3.52,.48,1.96,4.29,.56)
+ cube(0x263e4a,x,-3.21,1.06,1.76,2.54,.45);cube(color,x,-3.08,1.5,1.73,1.96,.12)
+ face(0x355365,[x-.955,-5.09,1.04],[x+.955,-5.09,1.04],[x+.86,-4.06,1.55],[x-.86,-4.06,1.55])
+ for(let s of [-1,1]){
+  cube(chalk,x+s*.68,-5.677,.75,.48,.05,.143);cube(ink,x,-5.68,.59,.84,.04,.19)
+  for(let y of [-4.78,-2.22])ball(0x263138,x+s*.932,y,.51,.17,.36,.36)
+ }
+ }
+ car(-5.11,0xeeeeea);car(-2.3,0x47545c)
+ cube(wall,-9.48,-.61,.09,.18,13.64,1.78);cube(wall,-.34,6.01,.09,18.36,.18,1.72)
+ for(let x of [-9.34,-6.99,-.39,.22,1.98,5.76,8.77])cube(wall,x,-7.19,.09,.24,.25,1.53)
+ for(let z of [.3,1.48]){cube(trim,-.26,-7.16,z,18.21,.068,.06);cube(trim,8.81,-.54,z,.061,13.33,.064)}
+ for(let i=0;i<73;i++)cube(trim,-9.33+i*.25,-7.16,.31,.032,.045,1.16)
+ for(let i=0;i<50;i++)cube(trim,8.81,-7.06+i*.26,.31,.04,.032,1.15)
+ cube(wall,-.3,-7.15,.15,.8,.37,1.41)
+ cube(0x628954,5.41,-6.39,.1,6.15,.92,.99)
+ for(let j=0;j<19;j++)ball(0x74a35a,2.55+j*.319,-6.42,1,.38,.51,.3+random()*.22,6,4)
+ function tree(x,y,h){
+ cube(0x867158,x,y,.07,.25,.26,h*.79)
+ for(let i=0;i<7;i++){let r=h*(.18+random()*.09)
+ ball([0x608e50,0x74a45c,0x508451,0x8cb261][i%4],x+cos(i*60)*h*.19,y+sin(i*60)*h*.19,h*(i===6?.98:.64+random()*.21),r,r,r*1.22,7,5)}
+ }
+ tree(7.67,-4.55,3.01);tree(7.74,3.65,3.51);tree(-8.39,4.79,4.13);tree(-8.28,.16,3.87);tree(-3.44,5.12,3.22)
+}
+function view(a,e,s,x,y){
+ let X=[cos(a),sin(a),0],Y=[sin(a)*sin(e),-cos(a)*sin(e),-cos(e)],Z=[sin(a)*cos(e),-cos(a)*cos(e),sin(e)]
+ return {X,Y,Z,s,x,y,pt:p=>[x+s*dot(X,p),y+s*dot(Y,p),dot(Z,p)]}
+}
+function raster(v,W,H,depth,pixels,light,shadow,N){
+ let lx=0,ly=0,lz=0,hx=0,hy=0,hz=0,vx=0,vy=0,vz=0
+ if(pixels){
+ let k=light.s/v.s
+ lx=dot(light.X,v.X)*k;ly=dot(light.Y,v.X)*k;lz=dot(light.Z,v.X)/v.s
+ hx=dot(light.X,v.Y)*k;hy=dot(light.Y,v.Y)*k;hz=dot(light.Z,v.Y)/v.s
+ vx=dot(light.X,v.Z)*light.s;vy=dot(light.Y,v.Z)*light.s;vz=dot(light.Z,v.Z)
+ }
+ for(let f of faces){
+ let pts=f.v.map(v.pt),n=f.n,c=f.c
+ let brightness=1,base=1
+ if(pixels){
+  let ns=dot(n,v.Z)<0?-1:1
+  let shade=light.Z[2]>0?Math.max(0,dot(light.Z,n)*ns):0,sky=n[2]*ns
+  let day=clamp((light.Z[2]+.12)*6,.46,1)
+  base=(.76+.11*sky+.045*ns*n[0]+weather*.04)*day
+  brightness=base+shade*[.27,.15,.04][weather]*day
+ }
+ let color=k=>0xff000000|(Math.min(255,c[2]*k+(pixels&&light.Z[2]<.02?15:0))<<16)|(Math.min(255,c[1]*k)<<8)|Math.min(255,c[0]*k)
+ let lit=color(brightness),dark=color(base*.93)
+ for(let j=1;j<pts.length-1;j++){
+ const [x0,y0,z0]=pts[0],[x1,y1,z1]=pts[j],[x2,y2,z2]=pts[j+1]
+ const L=Math.max(0,Math.ceil(Math.min(x0,x1,x2))),R=Math.min(W-1,Math.floor(Math.max(x0,x1,x2)))
+ const T=Math.max(0,Math.ceil(Math.min(y0,y1,y2))),B=Math.min(H-1,Math.floor(Math.max(y0,y1,y2)))
+ const ax=x1-x0,ay=y1-y0,bx=x2-x0,by=y2-y0,det=ax*by-ay*bx
+ if(Math.abs(det)<1e-7||L>R||T>B)continue
+ const ux=by/det,uy=-bx/det,wx=-ay/det,wy=ax/det
+ const dz1=z1-z0,dz2=z2-z0
+ for(let y=T;y<=B;y++){
+ let u=(L-x0)*ux+(y-y0)*uy,w=(L-x0)*wx+(y-y0)*wy
+ let idx=y*W+L
+ for(let x=L;x<=R;x++,idx++,u+=ux,w+=wx){
+ if(u<-.000001||w<-.000001||u+w>1.000001)continue
+ let z=z0+u*dz1+w*dz2
+ if(z<depth[idx])continue
+ depth[idx]=z
+ if(pixels){
+ let px=Math.round(light.x+lx*(x-v.x)+hx*(y-v.y)+vx*z),py=Math.round(light.y+ly*(x-v.x)+hy*(y-v.y)+vy*z)
+ let sz=lz*(x-v.x)+hz*(y-v.y)+vz*z
+ pixels[idx]=light.Z[2]>0&&shadow[py*N+px]>sz+.056?dark:lit
+ }
+ }
+ }
+ }
+ }
+}
+let shadow,shadowKey='',N=896
+function render(W,H,data,fast){
+ const p=sun(t),a=bearing-p.az
+ const light=view(a,p.alt,N/35,N/2,N/2)
+ const sk=[date,t,beta].join()
+ if(sk!==shadowKey&&light.Z[2]>0){
+ shadowKey=sk;shadow=shadow||new Float32Array(N*N);shadow.fill(-100)
+ raster(light,N,N,shadow)
+ }
+ let s=Math.min(W/32,H/(27.5+1.5*clamp((pitch-55)/30,0,1)))*zoom
+ let v=view(azim,pitch,s,W*.5,H*.505+s*(2.1*cos(pitch)-.65*sin(pitch)))
+ const dep=new Float32Array(W*H);dep.fill(-100)
+ raster(v,W,H,dep,data,light,shadow,N)
+ return {v,light,dep,s}
+}
+const canvas=$('model'),ctx=canvas.getContext('2d'),graph=$('plot')
+function size(c,r){
+ let w=Math.max(1,Math.round(c.clientWidth*r)),h=Math.max(1,Math.round(c.clientHeight*r))
+ if(c.width!==w)c.width=w;if(c.height!==h)c.height=h
+ return [w,h]
+}
+let queued=false,settle=0
+function paint(fast){
+ const r=fast?Math.min(1,720/Math.max(canvas.clientWidth,canvas.clientHeight)):Math.min(2.4,1850/canvas.clientWidth)
+ const [W,H]=size(canvas,r)
+ const img=ctx.createImageData(W,H),pixels=new Uint32Array(img.data.buffer)
+ let {v,light,dep,s}=render(W,H,pixels,fast)
+ ctx.clearRect(0,0,W,H)
+ ctx.putImageData(img,0,0)
+ const p=sun(t)
+ const visible=([x,y,z])=>!(x>=0&&x<W-1&&y>=0&&y<H-1&&dep[Math.round(y)*W+Math.round(x)]>z)
+ const spot=pos=>v.pt([14*cos(pos.alt)*sin(79-pos.az),-14*cos(pos.alt)*cos(79-pos.az),1+14*Math.max(0,pos.z)])
+ function circle(x,y,radius,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,radius,0,7);ctx.fill()}
+ function line3(points,col,l,dashes=[]){
+ ctx.strokeStyle=col;ctx.lineWidth=l*r;ctx.setLineDash(dashes.map(v=>v*r));ctx.beginPath()
+ let open=false
+ for(let x of points){if(!visible(x)){open=false;continue}if(open)ctx.lineTo(x[0],x[1]);else ctx.moveTo(x[0],x[1]);open=true}
+ ctx.stroke();ctx.setLineDash([])
+ }
+ if(track&&p.z>=0){
+ let path=[]
+ for(let i=0;i<=210;i++)path.push(spot(sun(rise+(set-rise)*i/210)))
+ line3(path,'#db8b23',1.6,[5,4])
+ for(let hr=6;hr<=18;hr++){
+ let q=sun(hr*60),pt=spot(q)
+ if(q.z>0&&visible(pt))circle(pt[0],pt[1],2.5*r,'#cb790f')
+ }
+ if(p.z>0){
+ let pos=spot(p),[x,y]=pos
+ let end=v.pt([0,0,6.26+4.34*tan(beta)]),beam=[]
+ for(let j=0;j<=100;j++)beam.push(add(pos,mult(sub(end,pos),j/100)))
+ line3(beam,'#c575167a',1.3,[2,4])
+ if(x>16*r&&x<W-16*r&&y>16*r&&y<H-16*r){
+  circle(x,y,21*r,'#ffb42a36');circle(x,y,13*r,'#fff5db');circle(x,y,10*r,'#ffad1e')
+ }else{
+  let x0=W/2,y0=H/2,k=Math.min((x0-26*r)/Math.abs(x-x0),(y0-26*r)/Math.abs(y-y0))
+  circle(x0+(x-x0)*k,y0+(y-y0)*k,9*r,'#ffac20')
+ }
+ }
+ }
+ compass()
+}
+function redraw(fast=true){
+ clearTimeout(settle)
+ if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;paint(fast)})}
+ if(fast)settle=setTimeout(()=>redraw(false),145)
+}
+function compass(){
+ const g=$('compass').getContext('2d')
+ g.clearRect(0,0,180,180);g.save();g.translate(90,90)
+ g.beginPath();g.arc(0,0,73,0,7);g.fillStyle='#ffffffca';g.fill()
+ g.textAlign='center';g.textBaseline='middle';g.font='bold 25px sans-serif'
+ let a=azim+11
+ for(let i=0;i<4;i++){
+ let k=a+90*i
+ g.fillStyle=i===0?'#c45536':'#315651'
+ g.fillText('NESW'[i],54*cos(k),54*sin(k))
+ }
+ g.rotate(a*rad)
+ for(let c of ['#cb5731','#43625a']){g.beginPath();g.moveTo(39,0);g.lineTo(0,10);g.lineTo(0,-10);g.fillStyle=c;g.fill();g.rotate(Math.PI)}
+ g.restore()
+}
+function update(fast=true){
+ const {w,a,b,p}=watts(t)
+ $('floatW').textContent='จำลอง '+fmt(w)+' W';$('total').textContent=fmt(w);$('frontVal').textContent=fmt(a)+' W';$('rearVal').textContent=fmt(b)+' W'
+ $('frontBar').style.width=a/60+'%';$('rearBar').style.width=b/60+'%'
+ $('elev').textContent=p.alt.toFixed(1)+'°';$('az').textContent=p.az.toFixed(1)+'°'
+ $('clock').textContent=clock(t)+' น.';$('time').value=t
+ $('time').setAttribute('aria-valuetext',clock(t)+' น. '+fmt(w)+' วัตต์')
+ $('model').parentElement.style.background=p.z<0?'linear-gradient(#a3bad1,#e1e4e4)':p.z<.24?'linear-gradient(#ffe5c9,#f4efe2)':''
+ live();plot();redraw(fast)
+}
+function today(){return new Date(Date.now()+7*3600000).toISOString().slice(0,10)}
+function pressed(group,fn){for(let b of $(group).querySelectorAll('button'))b.setAttribute('aria-pressed',String(fn(b)))}
+function setDate(d){
+ if(!d||d<'2000-01-01'||d>'2099-12-31'||!Number.isFinite(Date.parse(d)))return
+ date=d;$('date').value=d;pressed('dates',b=>b.dataset.date==='now'?date===today():date.endsWith(b.dataset.date)&&date!==today())
+ daily();update()
+}
+let player=null
+function stop(){
+ clearInterval(player);player=null;$('playText').textContent='เล่น';$('symbol').setAttribute('d','M2 1L13 7L2 13Z')
+}
+$('play').onclick=()=>{
+ if(player){stop();return}
+ if(t>=1439)t=0
+ $('playText').textContent='หยุด';$('symbol').setAttribute('d','M2 1H6V13H2ZM8 1H12V13H8Z')
+ player=setInterval(()=>{t=Math.min(t+5,1439);update();if(t>=1439)stop()},115)
+}
+$('time').oninput=e=>{stop();t=+e.target.value;update()}
+$('date').onchange=e=>{setDate(e.target.value);e.target.value=date}
+$('tilt').oninput=e=>{beta=+e.target.value;house();daily();update()}
+$('showPath').onchange=e=>{track=e.target.checked;redraw(false)}
+$('weather').onclick=e=>{let b=e.target.closest('button');if(!b)return;weather=+b.dataset.w;pressed('weather',k=>k===b);daily();update()}
+$('dates').onclick=e=>{let v=e.target.closest('button')?.dataset.date;if(v)setDate(v==='now'?today():date.slice(0,5)+v)}
+for(let i=0;i<=24;i+=4){
+ let b=document.createElement('button');b.textContent=i===24?'23:59':pad(i)+':00';b.onclick=()=>{stop();t=Math.min(1439,i*60);update()};$('ticks').append(b)
+}
+for(let chart of [graph,$('socPlot')]){
+ function pick(e){let q=chart.getBoundingClientRect();t=Math.round(1439*clamp((e.clientX-q.left-8)/(q.width-16),0,1));stop();update()}
+ chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);pick(e)}
+ chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))pick(e)}
+}
+$('controlBlock').addEventListener('input',()=>{stop();recalc();update()})
+$('resetPower').onclick=()=>{stop();for(let inp of $('controlBlock').querySelectorAll('input')){
+ if(inp.type==='checkbox')inp.checked=inp.defaultChecked;else inp.value=inp.defaultValue
+}recalc();update()}
+function preset(k){
+ const states={main:[-41,38,1],front:[0,12,1.31],rear:[180,31,1.22],up:[-101,90,1]}
+ ;[azim,pitch,zoom]=states[k];pressed('views',b=>b.dataset.v===k);redraw(false)
+}
+$('views').onclick=e=>{let k=e.target.closest('button')?.dataset.v;if(k)preset(k)}
+$('reset').onclick=()=>preset('main')
+function adjust(dx,dy,f=1){
+ azim=(azim+dx)%360;pitch=clamp(pitch+dy,1,90);zoom=clamp(zoom*f,.53,3)
+ $('hint').style.opacity='0';pressed('views',()=>false);redraw()
+}
+$('plus').onclick=()=>adjust(0,0,1.18);$('minus').onclick=()=>adjust(0,0,1/1.18)
+$('expand').onclick=()=>{let v=document.body.classList.toggle('expand');$('expand').title=v?'ย่อภาพ':'ขยายภาพ';$('expand').setAttribute('aria-label',$('expand').title);redraw(false)}
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('expand'))$('expand').click()})
+canvas.onkeydown=e=>{let delta={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,6],ArrowDown:[0,-6],'+':[0,0,1.14],'-':[0,0,.88]}[e.key];if(delta){e.preventDefault();adjust(...delta)}}
+canvas.addEventListener('wheel',e=>{e.preventDefault();adjust(0,0,Math.exp(-.0016*e.deltaY))},{passive:false})
+let pts=new Map()
+function dist(){let [a,b]=[...pts.values()];return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY})}
+canvas.onpointermove=e=>{
+ let prev=pts.get(e.pointerId);if(!prev)return
+ let multi=pts.size>1,D=multi?dist():1
+ pts.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(multi)adjust(0,0,dist()/D);else adjust((prev.x-e.clientX)*.48,(e.clientY-prev.y)*.38)
+}
+canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>pts.delete(e.pointerId)
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{plot();redraw(false)}).observe(canvas);else window.addEventListener('resize',()=>{plot();redraw(false)})
+house();setDate(today())
+</script>
+</html>
