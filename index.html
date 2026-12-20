@@ -127,6 +127,40 @@ label.switch{display:flex;align-items:center;gap:9px;font-weight:600;cursor:poin
 .instant{background:var(--pale);padding:12px 14px;border-radius:12px;margin-top:14px}
 .instant .row{font-size:.88rem;gap:3px 8px;margin-bottom:4px}
 #timeGraph,#date,#controlBlock{scroll-margin-top:14px}
+#garagePanel{margin-top:14px;padding:17px 20px;scroll-margin-top:10px}
+.shadeTop,.compareSwitch,.hourStrip,.shadeKeys{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.shadeTop{justify-content:space-between}
+#garagePanel button{font-size:.875rem;min-height:36px;padding:5px 11px}
+#garagePanel button:focus-visible{outline:3px solid #ca8828}
+#garagePanel .roofTime{margin-top:14px}
+#roofClock{font-size:1.02rem}
+.hourStrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#garagePanel .hourStrip button{padding:3px 0;min-height:32px;font-size:.835rem}
+#shadeSummary{background:#e8f5f0;color:#164c42;margin:14px 0 10px;border-radius:10px;padding:10px 12px;font-weight:600;font-size:.98rem}
+.shadeSplit{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:16px}
+#shadowPlan{display:block;width:100%;max-width:400px;height:auto;margin:auto}
+.shadeKeys{justify-content:center;gap:6px 11px;font-size:.8rem;color:#385451}
+.shadeKeys i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;background:#ffd58a}
+.shadeKeys span:nth-child(2) i{background:#9cb1c2}
+.shadeKeys span:nth-child(3) i{background:#08876e}
+.roofTable{border-collapse:collapse;width:100%;font-size:.9rem;margin:0 0 7px}
+.roofTable th,.roofTable td{padding:8px 3px;text-align:right;border-bottom:1px solid var(--line)}
+.roofTable th{font-size:.815rem;color:var(--soft);font-weight:500}
+.roofTable td:last-child{color:#006955;font-weight:650}
+.roofTable tr>:first-child{text-align:left}
+#roofMorning{margin:12px 0;font-size:.9rem}
+.roofDims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 10px}
+.roofDims label{font-size:.9rem}
+.roofDims b{white-space:nowrap;display:inline-block;color:#006955}
+#roofTime{display:block}
+body.inGarage .stamp #floatW,body.inGarage .stamp #stampEnergy,body.inGarage .hint{display:none}
+body.inGarage .stamp{background:#ffffffed;border-radius:10px;padding:5px 10px}
+#focusSwitch{display:none;position:absolute;top:16px;left:50%;transform:translateX(-50%);white-space:nowrap;box-shadow:0 2px 12px #122e3422}
+body.inGarage #focusSwitch{display:block}
+#focusSwitch button{font-size:.875rem;border:1px solid #b3cbc2}
+@media(max-width:1080px) and (min-width:801px){.shadeSplit{gap:10px;grid-template-columns:.87fr 1.13fr}.roofTable{font-size:.8rem}#garagePanel{padding:14px}#garagePanel button{padding:5px 8px}}
+@media(max-width:640px){#garagePanel{padding:14px;margin-top:10px}.shadeSplit{grid-template-columns:1fr;gap:6px}#garagePanel button{padding:6px 8px;font-size:.82rem}.roofTable{font-size:.89rem}.roofTable th,.roofTable td{padding:6px 3px}#garagePanel .hourStrip button{font-size:.75rem}.shadeKeys{font-size:.8rem}#shadowPlan{max-width:305px}.roofDims{grid-template-columns:1fr;gap:5px}#focusSwitch{top:15px;left:auto;right:83px;transform:none}#focusSwitch button{font-size:.81rem;padding:5px 8px}body.inGarage #clock{font-size:1.15rem}#roofClock{font-size:.92rem}}
+@media(max-width:380px){#garagePanel button{padding:5px 6px}.compareSwitch{gap:3px}#roofSun{font-size:.75rem}#focusSwitch{right:69px}#focusSwitch button{font-size:.72rem}body.inGarage #compass{width:68px!important;height:68px!important}}
 </style>
 <header><div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#123e37" rx="12"/><circle cx="26" cy="12" r="5" fill="#ffbc4f"/><path d="M5 24L17 14L29 24M10 22V31H24V22M29 22L35 27" fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="2.4"/></svg><div>Momo Solar <span>360°</span></div></div><div class="muted">โซลาร์บ้าน · 6.5 kWp</div></header>
 <main>
@@ -135,9 +169,47 @@ label.switch{display:flex;align-items:center;gap:9px;font-weight:600;cursor:poin
 <canvas id="model" aria-label="บ้านจำลองสามมิติ ใช้ปุ่มลูกศรหมุนและปรับมุม ปุ่มบวกลบเพื่อซูม" tabindex="0"></canvas>
 <div class="stamp"><div id="clock">10:00</div><div id="dayText" class="muted"></div><div id="floatW" style="margin-top:5px;background:#173c38;color:white;padding:4px 10px;border-radius:9px;font-size:.9rem"></div><div id="stampEnergy"></div></div>
 <div class="hint" id="hint">ลากเพื่อหมุน 360° · เลื่อนหรือจีบเพื่อซูม</div>
+<div id="focusSwitch"><button id="toggleClose">ดูก่อนต่อ</button></div>
 <canvas id="compass" width="180" height="180" style="width:86px;height:86px" aria-label="เข็มทิศ"></canvas>
 <div class="viewset" id="views"><button data-v="main" aria-pressed="true">มุมโดรน</button><button data-v="front">หน้าบ้าน</button><button data-v="rear">หลังบ้าน</button><button data-v="up">มุมบน</button></div>
 <div class="tools"><button id="expand" title="ขยายภาพ" aria-label="ขยายภาพ"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 7V2H7M13 2H18V7M2 13V18H7M13 18H18V13"/></svg></button><button id="plus" aria-label="ซูมเข้า">+</button><button id="minus" aria-label="ซูมออก">−</button><button id="reset" title="คืนมุมเริ่มต้น" aria-label="คืนมุมเริ่มต้น">↺</button></div>
+</section>
+<section id="garagePanel" class="panel">
+<div class="shadeTop"><div><h2>กันสาดโรงรถ</h2><div class="small" id="roofSize">ยื่น 2 ม. × กว้าง 4.5 ม. · 9 ตร.ม.</div></div>
+<div class="compareSwitch"><button id="bare" aria-pressed="false">ก่อนต่อ</button><button id="canopy" aria-pressed="true">หลังต่อ</button></div></div>
+<div class="shadeTop" style="margin-top:12px"><button id="garageView" aria-pressed="false">ซูมโรงรถ</button><div class="compareSwitch" id="seasons"><button data-d="06-21">21 มิ.ย.</button><button data-d="12-21">21 ธ.ค.</button><button data-d="now">วันนี้</button></div></div>
+<div class="shadeTop roofTime"><b id="roofClock"></b><span class="small" id="roofSun"></span></div>
+<input type="range" min="0" max="1439" value="600" step="1" aria-label="เวลาเปรียบเทียบเงากันสาด" id="roofTime">
+<div class="hourStrip" id="hourStrip"></div>
+<div id="shadeSummary"></div>
+<div class="shadeSplit">
+<div>
+<div class="small" style="text-align:center" id="roofSummaryLabel">หลังต่อ</div><canvas id="shadowPlan" width="560" height="384" aria-label="แผนผังเงากันสาดเมื่อมองจากบนลงล่าง ถนนอยู่ด้านล่าง"></canvas>
+<div class="shadeKeys"><span><i></i>แดดส่อง</span><span><i></i>ร่มเดิม</span><span><i></i>ร่มเพิ่ม</span></div>
+<div style="text-align:center" class="small">เส้นประคือขอบกันสาดเมื่อเปิดใช้</div></div>
+<div>
+<table class="roofTable">
+<thead><tr><th>ส่วนที่อยู่ในร่ม</th><th>ก่อน</th><th>หลัง</th></tr></thead>
+<tbody>
+<tr><td>กระจกหน้าคันซ้าย</td><td id="lg0"></td><td id="lg1"></td></tr>
+<tr><td>กระจกหน้าคันขวา</td><td id="rg0"></td><td id="rg1"></td></tr>
+<tr><td>ฝากระโปรงทั้งคู่</td><td id="hood0"></td><td id="hood1"></td></tr>
+<tr><td>พื้นจอดรถเปล่า</td><td id="ground0"></td><td id="ground1"></td></tr>
+</tbody></table>
+<p class="small" id="roofGround"></p>
+</div></div>
+<p id="roofMorning"></p>
+<details id="roofDetails"><summary>ปรับขนาดและความสูง · วิธีคิดเงา</summary>
+<div class="roofDims">
+<label>ระยะยื่น <b id="roofLval"></b><input type="range" id="roofL" min="0.5" max="2.7" step="0.1" value="2"></label>
+<label>ความกว้าง <b id="roofWval"></b><input type="range" id="roofW" min="2.5" max="5.8" step="0.1" value="4.5"></label>
+<label>สูงจากพื้นถึงใต้แผ่น <b id="roofHval"></b><input type="range" id="roofH" min="2.3" max="3.1" step="0.05" value="2.9"></label>
+<label>เลื่อนจากกลางรถสองคัน <b id="roofOffsetVal"></b><input type="range" id="roofOffset" min="-0.25" max="0.65" step="0.05" value="0"></label>
+</div><button type="button" id="restoreRoof">คืนขนาด 2 × 4.5 ม.</button>
+<p>จำลองแผ่นทึบสีขาวหนา 12 ซม. ยื่นแนวราบจากขอบคานหน้าบ้าน ตั้งต้นสูง 2.90 ม. เหนือพื้นโรงรถ ตำแหน่งรถและขนาดอาคารเป็นค่าประมาณจากภาพ ใช้ทิศหน้าบ้าน 79° และพิกัดโดยประมาณในภาคกลาง</p>
+<p>ตัวเลขคือสัดส่วนพื้นที่ที่พ้นแดดตรง ซ้ายและขวานับจากถนนเมื่อมองเข้าหาบ้าน คำนวณจากแนวแสงตัดกับตัวบ้าน เสา ชายคา และแผ่นกันสาด เทียบเฉพาะผิวกระจกหน้าเอียงและฝากระโปรงของรถจำลองสองคัน พื้นที่จอดรถเปล่ากว้าง 5.85 ม. ลึก 5.50 ม. คำนวณโดยยกรถออก</p>
+<p>ค่าเฉลี่ยช่วงเช้าให้น้ำหนักเวลาเท่ากันทุก 5 นาที ไม่รวมเงาต้นไม้ รั้ว รถคันข้างเคียง บ้านข้างเคียง แสงกระจายหรือความโปร่งแสงของวัสดุ การเปลี่ยนสภาพฟ้าใช้กับกำลังผลิตโซลาร์เท่านั้น ตัวเลขเงาใช้เปรียบเทียบแนวแดดเมื่อมีแดดตรง ไม่ได้ประเมินอุณหภูมิหรือความแข็งแรงของโครงสร้าง</p>
+</details>
 </section>
 <section class="timeline panel" id="timeGraph">
 <div class="row"><div><h2>ไฟบ้าน 24 ชั่วโมง · <span id="timeNow"></span></h2><div class="small" id="daylight"></div></div><button class="green" id="play"><svg viewBox="0 0 14 14"><path id="symbol" d="M2 1L13 7L2 13Z"/></svg><span id="playText">เล่น</span></button></div>
@@ -423,6 +495,184 @@ function ball(c,x,y,z,w,d,h,k=8,l=5){
  }
 }
 const chalk=0xf9f8eb,wall=0xe2e4dd,trim=0xc18a52,wood=0xdfa264,glaze=0x345959,steel=0x53606c,tile=0x697787,pale=0x99a4ad,ink=0x203746
+const aw={on:true,w:4.5,d:2,h:2.90,shift:0}
+const bayCenter=-3.705,edgeY=-4.34,slab=.12
+let closeBay=false,shadeKey='',morningKey=''
+function awBox(){
+ let x=bayCenter+aw.shift
+ return [x-aw.w/2,x+aw.w/2,edgeY-aw.d,edgeY,.17+aw.h,.17+aw.h+slab]
+}
+function buildRoof(){
+ if(!aw.on)return
+ const x=bayCenter+aw.shift,y=edgeY-aw.d/2,z=.17+aw.h
+ const snow=0xfdfefb, pearl=0xe6ebe6
+ cube(snow,x,y,z,aw.w,aw.d,slab)
+ cube(pearl,x,edgeY-aw.d+.04,z-.063,aw.w,.08,.18)
+ cube(snow,x,edgeY-aw.d+.024,z+.062,aw.w,.048,.064)
+ cube(0xb0bebd,x,edgeY-aw.d+.034,z-.014,aw.w,.07,.018)
+ for(let s of [-1,1])cube(snow,x+s*(aw.w/2-.048),y,z-.064,.096,aw.d,.189)
+ let n=Math.max(3,Math.round(aw.w/.75))
+ for(let j=0;j<=n;j++){
+ let a=x+(j/n-.5)*(aw.w-.24)
+ cube(pearl,a,y,z-.082,.075,aw.d-.07,.085)
+ cube(snow,a,edgeY-.16,z-.16,.09,.31,.12)
+ }
+ cube(snow,x,edgeY+.015,z-.08,aw.w,.10,.2)
+ if(z<3.04)cube(pearl,x,edgeY+.04,z,.08+aw.w,.1,3.05-z)
+}
+const originalBoxes=[
+ [-6.76,6.76,-1,3.8,.11,6.25],[-.25,6.75,-3.7,-.8,.11,6.25],
+ [-6.78,6.78,-3.7,-1.24,3.11,6.24],[-6.895,6.475,-4.34,-3.56,3.04,3.27],
+ [-6.71,-6.35,-3.76,-3.30,.14,3.18],[-.5,-.14,-3.76,-3.30,.14,3.18],
+ [-7.3,7.3,-4.38,4.38,6.22,6.27],[-.445,6.505,-4.74,-3.74,2.62,2.98]
+]
+const inv=v=>1/(Math.abs(v)<1e-9?1e-9:v)
+function shadeData(m,renderPlan=false,res=1){
+ const p=sun(m)
+ if(p.z<=0)return null
+ const sx=sin(bearing-p.az)*cos(p.alt),sy=-cos(bearing-p.az)*cos(p.alt),iz=1/p.z,iy=inv(sy),roof=awBox()
+ const aabb=(b,y,z)=>{
+ const a=(b[2]-y)*iy,c=(b[3]-y)*iy
+ const lo=Math.max(0,Math.min(a,c),(b[4]-z)*iz),hi=Math.min(Math.max(a,c),(b[5]-z)*iz)
+ if(lo>hi)return null
+ const l=sx*lo,r=sx*hi
+ return [b[0]-Math.max(l,r),b[1]-Math.min(l,r)]
+ }
+ const g=renderPlan?$('shadowPlan').getContext('2d'):null
+ const X=x=>280+(x+3.425)*58,Y=y=>173-(y+4.35)*58
+ if(g){
+ g.clearRect(0,0,560,384);g.fillStyle='#516b66';g.font='500 23px sans-serif';g.textAlign='center'
+ g.fillText('ผนังโรงรถ',280,25)
+ g.fillText('ถนนหน้าบ้าน',280,374)
+ }
+ function patch(cx,width,y0,y1,z0,z1,count,paint=false){
+ let before=0,after=0,area=0
+ const n=Math.max(2,Math.ceil(count/(res||1))),dy=(y1-y0)/n,slope=(z1-z0)/(y1-y0)
+ for(let j=0;j<n;j++){
+ let u=(j+.5)/n,y=y0+u*(y1-y0),z=z0+(z1-z0)*u,w=typeof width==='number'?width:width(u)
+ let left=cx-w/2,right=cx+w/2,old=[]
+ if(p.z<=slope*sy)old.push([left,right])
+ else for(const b of originalBoxes){
+ const q=aabb(b,y,z)
+ if(q&&q[1]>left&&q[0]<right)old.push([Math.max(q[0],left),Math.min(q[1],right)])
+ }
+ const e=aabb(roof,y,z)
+ const lo=e?Math.max(left,e[0]):left,hi=e?Math.min(right,e[1]):left
+ let extra=Math.max(0,hi-lo),prev=left,sh=0
+ function strip(l,r,col){if(g&&paint&&r>l){g.fillStyle=col;g.fillRect(X(l),Y(y+dy/2),58*(r-l),dy*58+.55)}}
+ strip(left,right,'#ffd58a')
+ if(aw.on)strip(lo,hi,'#08876e')
+ if(old.length>1)old.sort((a,b)=>a[0]-b[0])
+ for(let [l,r] of old){
+ l=Math.max(l,prev)
+ if(r<=l)continue
+ sh+=r-l;prev=r;extra-=Math.max(0,Math.min(hi,r)-Math.max(lo,l))
+ strip(l,r,'#9cb1c2')
+ }
+ area+=w;before+=sh;after+=Math.min(w,sh+Math.max(0,extra))
+ }
+ return [before/area,after/area]
+ }
+ const ground=res===0?null:patch(-3.425,5.85,-7.10,-1.6,.17,.17,220,true)
+ const glass=[],hood=[]
+ for(let x of [-5.11,-2.30]){
+ if(g){
+ g.fillStyle='#e9eff1';g.fillRect(X(x-.98),Y(-1.375),1.96*58,4.29*58)
+ g.fillStyle='#b9c9ce';g.fillRect(X(x-.83),Y(-1.8),1.66*58,.28*58)
+ g.fillStyle='#254646';g.font='600 21px sans-serif';g.fillText(x<-4?'ซ้าย':'ขวา',X(x),Y(-3.01))
+ }
+ if(res!==0)hood.push(patch(x,1.96,-5.665,-5.09,1.04,1.04,60,true))
+ const q=patch(x,u=>1.91-.19*u,-5.09,-4.06,1.04,1.55,120,true)
+ glass.push(q)
+ if(g){
+ g.lineWidth=2;g.strokeStyle='#324e54';g.strokeRect(X(x-.98),Y(-1.375),1.96*58,4.29*58)
+ g.beginPath();g.moveTo(X(x-.955),Y(-5.09));g.lineTo(X(x-.86),Y(-4.06));g.lineTo(X(x+.86),Y(-4.06));g.lineTo(X(x+.955),Y(-5.09));g.closePath();g.stroke()
+ g.font='bold 22px sans-serif';g.lineWidth=4;g.strokeStyle='white';g.lineJoin='round'
+ const label=Math.round(100*q[+aw.on])+'%'
+ g.strokeText(label,X(x),Y(-4.7));g.fillStyle='#173c38';g.fillText(label,X(x),Y(-4.7))
+ }
+ }
+ if(g){
+ g.strokeStyle='#395357';g.lineWidth=2;g.strokeRect(X(-6.35),Y(-1.6),5.85*58,5.50*58)
+ if(aw.on){
+ g.setLineDash([9,6]);g.lineWidth=3;g.strokeStyle='#123c36';g.strokeRect(X(roof[0]),Y(edgeY),aw.w*58,aw.d*58);g.setLineDash([])
+ }
+ }
+ const mean=pair=>[0,1].map(i=>(pair[0][i]+pair[1][i])/2)
+ return {ground,lg:glass[0],rg:glass[1],glass:mean(glass),hood:res===0?null:mean(hood)}
+}
+const ratioFormat=x=>Math.round(x*100)+'%'
+function morning(){
+ let pre=0,post=0,howMany=0
+ for(let mm=420;mm<720;mm+=5){
+ const r=shadeData(mm+2.5,false,0)
+ if(!r)continue
+ pre+=r.glass[0];post+=r.glass[1];howMany++
+ }
+ return [pre/howMany,post/howMany]
+}
+function refreshRoof(){
+ let key=[date,aw.d,aw.w,aw.h,aw.shift].join(',')
+ if(morningKey!==key){
+ morningKey=key
+ const [b,a]=morning()
+ show('roofMorning','ช่วง 07:00–12:00 น. กระจกหน้าสองคันอยู่ในร่มเฉลี่ย '+ratioFormat(b)+' ก่อนต่อ และ '+ratioFormat(a)+' หลังต่อ')
+ show('roofSize','ยื่น '+Number(aw.d.toFixed(2))+' ม. × กว้าง '+aw.w+' ม. · '+Number((aw.w*aw.d).toFixed(2))+' ตร.ม.')
+ show('roofLval',aw.d.toFixed(1)+' ม.');show('roofWval',aw.w.toFixed(1)+' ม.');show('roofHval',aw.h.toFixed(2)+' ม.')
+ show('roofOffsetVal',aw.shift?(aw.shift<0?'ซ้าย ':'ขวา ')+Math.round(Math.abs(aw.shift)*100)+' ซม.':'กึ่งกลาง')
+ pressed('seasons',b=>b.dataset.d==='now'?date===today():date.endsWith(b.dataset.d)&&date!==today())
+ }
+ const fullKey=[key,t,aw.on].join(',')
+ if(fullKey===shadeKey)return
+ shadeKey=fullKey
+ $('roofTime').value=t;$('roofTime').setAttribute('aria-valuetext',clock(t)+' น.')
+ show('roofClock',$('dayText').textContent+' · '+clock(t)+' น.')
+ const p=sun(t)
+ show('roofSun',p.z>0?'ทิศ '+Math.round(p.az)+'° · สูง '+Math.round(p.alt)+'°':'ดวงอาทิตย์ใต้ขอบฟ้า')
+ pressed('hourStrip',b=>+b.dataset.minute===t)
+ const r=shadeData(t,true)
+ for(let k of ['lg','rg','hood','ground'])for(let b of [0,1])show(k+b,r?ratioFormat(r[k][b]):'—')
+ show('roofSummaryLabel',aw.on?'หลังต่อ · มองจากด้านบน':'ก่อนต่อ · มองจากด้านบน')
+ if(!r){
+ const g=$('shadowPlan').getContext('2d')
+ g.clearRect(0,0,560,384);g.fillStyle='#e9eff2';g.fillRect(50,60,460,270);g.fillStyle='#244944';g.font='500 28px sans-serif';g.textAlign='center';g.fillText('ไม่มีแดดตรง',280,200)
+ show('shadeSummary','ช่วงนี้ไม่มีแดดตรง เลือกช่วงเช้าเพื่อเทียบเงา')
+ show('roofGround','—');return
+ }
+ const gain=Math.round(r.glass[1]*100)-Math.round(r.glass[0]*100)
+ show('shadeSummary','กระจกหน้าสองคันอยู่ในร่ม '+ratioFormat(r.glass[0])+' → '+ratioFormat(r.glass[1])+(gain?' · เพิ่ม '+gain+' จุดเปอร์เซ็นต์':' · แทบไม่เปลี่ยน'))
+ show('roofGround','พื้นร่มเพิ่ม '+((r.ground[1]-r.ground[0])*5.85*5.5).toFixed(1)+' ตร.ม. จากพื้นที่จอดประมาณ 32.2 ตร.ม.')
+}
+function setRoof(on){
+ aw.on=on
+ $('bare').setAttribute('aria-pressed',String(!on));$('canopy').setAttribute('aria-pressed',String(on))
+ show('toggleClose',on?'ดูก่อนต่อ':'ดูหลังต่อ')
+ house();refreshRoof();redraw()
+}
+function setClose(flag){
+ closeBay=flag;document.body.classList.toggle('inGarage',flag)
+ $('garageView').setAttribute('aria-pressed',String(flag));show('garageView',flag?'ดูบ้านทั้งหลัง':'ซูมโรงรถ')
+}
+function goGarage(){
+ setClose(true);azim=-28;pitch=21;zoom=1
+ pressed('views',()=>false);redraw(false)
+}
+function attachRoof(){
+ for(let hr of [7,8,9,10,11,12]){
+ const b=document.createElement('button')
+ b.textContent=clock(hr*60);b.dataset.minute=hr*60;b.onclick=()=>{stop();t=hr*60;update()};$('hourStrip').append(b)
+ }
+ $('canopy').onclick=()=>setRoof(true);$('bare').onclick=()=>setRoof(false);$('toggleClose').onclick=()=>setRoof(!aw.on)
+ $('garageView').onclick=()=>{if(closeBay)preset('main');else goGarage();$('model').scrollIntoView({block:'nearest'})}
+ $('seasons').onclick=e=>{const v=e.target.closest('button')?.dataset.d;if(v){stop();setDate(v==='now'?today():date.slice(0,5)+v)}}
+ $('roofTime').oninput=e=>{stop();t=+e.target.value;update()}
+ const sliders={roofL:'d',roofW:'w',roofH:'h',roofOffset:'shift'}
+ for(let [id,k] of Object.entries(sliders))$(id).oninput=e=>{aw[k]=+e.target.value;setRoof(true)}
+ $('restoreRoof').onclick=()=>{for(let [id,k] of Object.entries(sliders)){const l=$(id);l.value=l.defaultValue;aw[k]=+l.value}setRoof(true)}
+ if(location.hash==='#garage'||location.search==='?view=garage')goGarage()
+ window.addEventListener('hashchange',()=>{if(location.hash==='#garage')goGarage()})
+}
+
 function house(){
  faces=[];seed=700
  cube(0x93ae96,1,-2,-.56,22,17,.57)
@@ -438,6 +688,7 @@ function house(){
  cube(chalk,-.21,-3.95,3.04,13.37,.78,.23)
  cube(0xc6cec9,-3.56,-.99,.17,6.04,.21,2.85)
  for(let x of [-6.53,-.32])cube(wall,x,-3.53,.14,.36,.46,3.04)
+ buildRoof()
  function win(x,y,z,w,h,dir=-1){
   cube(chalk,x,y,z,w,.13,h)
   cube(glaze,x,y+dir*.074,z+.085,w-.15,.045,h-.17)
@@ -557,13 +808,19 @@ let shadow,shadowKey='',N=896
 function render(W,H,data,fast){
  const p=sun(t),a=bearing-p.az
  const light=view(a,p.alt,N/35,N/2,N/2)
- const sk=[date,t,beta].join()
+ const sk=[date,t,beta,aw.on,aw.w,aw.d,aw.h,aw.shift].join()
  if(sk!==shadowKey&&light.Z[2]>0){
  shadowKey=sk;shadow=shadow||new Float32Array(N*N);shadow.fill(-100)
  raster(light,N,N,shadow)
  }
  let s=Math.min(W/32,H/(27.5+1.5*clamp((pitch-55)/30,0,1)))*zoom
  let v=view(azim,pitch,s,W*.5,H*.505+s*(2.1*cos(pitch)-.65*sin(pitch)))
+ if(closeBay){
+ s=Math.min(W/12.3,H/8.4)*zoom
+ const center=[-3.52,-4.61,2.15]
+ const view0=view(azim,pitch,s,0,0)
+ v=view(azim,pitch,s,W*.47-s*dot(view0.X,center),H*.525-s*dot(view0.Y,center))
+ }
  const dep=new Float32Array(W*H);dep.fill(-100)
  raster(v,W,H,dep,data,light,shadow,N)
  return {v,light,dep,s}
@@ -592,7 +849,7 @@ function paint(fast){
  for(let x of points){if(!visible(x)){open=false;continue}if(open)ctx.lineTo(x[0],x[1]);else ctx.moveTo(x[0],x[1]);open=true}
  ctx.stroke();ctx.setLineDash([])
  }
- if(track&&p.z>=0){
+ if(track&&!closeBay&&p.z>=0){
  let path=[]
  for(let i=0;i<=210;i++)path.push(spot(sun(rise+(set-rise)*i/210)))
  line3(path,'#db8b23',1.6,[5,4])
@@ -643,7 +900,7 @@ function update(fast=true){
  $('clock').textContent=clock(t)+' น.';$('time').value=t
  $('time').setAttribute('aria-valuetext',clock(t)+' น. '+fmt(w)+' วัตต์')
  $('model').parentElement.style.background=p.z<0?'linear-gradient(#a3bad1,#e1e4e4)':p.z<.24?'linear-gradient(#ffe5c9,#f4efe2)':''
- live();plot();redraw(fast)
+ live();refreshRoof();plot();redraw(fast)
 }
 function today(){return new Date(Date.now()+7*3600000).toISOString().slice(0,10)}
 function pressed(group,fn){for(let b of $(group).querySelectorAll('button'))b.setAttribute('aria-pressed',String(fn(b)))}
@@ -681,6 +938,7 @@ $('resetPower').onclick=()=>{stop();for(let inp of $('controlBlock').querySelect
  if(inp.type==='checkbox')inp.checked=inp.defaultChecked;else inp.value=inp.defaultValue
 }recalc();update()}
 function preset(k){
+ setClose(false)
  const states={main:[-41,38,1],front:[0,12,1.31],rear:[180,31,1.22],up:[-101,90,1]}
  ;[azim,pitch,zoom]=states[k];pressed('views',b=>b.dataset.v===k);redraw(false)
 }
@@ -706,6 +964,6 @@ canvas.onpointermove=e=>{
 }
 canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>pts.delete(e.pointerId)
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{plot();redraw(false)}).observe(canvas);else window.addEventListener('resize',()=>{plot();redraw(false)})
-house();setDate(today())
+attachRoof();house();setDate(today())
 </script>
 </html>
