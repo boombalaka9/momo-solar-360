@@ -175,8 +175,10 @@ body.inGarage #focusSwitch{display:block}
 <div class="tools"><button id="expand" title="ขยายภาพ" aria-label="ขยายภาพ"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 7V2H7M13 2H18V7M2 13V18H7M13 18H18V13"/></svg></button><button id="plus" aria-label="ซูมเข้า">+</button><button id="minus" aria-label="ซูมออก">−</button><button id="reset" title="คืนมุมเริ่มต้น" aria-label="คืนมุมเริ่มต้น">↺</button></div>
 </section>
 <section id="garagePanel" class="panel">
-<div class="shadeTop"><div><h2>กันสาดโรงรถ</h2><div class="small" id="roofSize">ยื่น 2 ม. × กว้าง 4.5 ม. · 9 ตร.ม.</div></div>
+<div class="shadeTop"><div><h2>กันสาดโรงรถ</h2><div class="small" id="roofSize">ขนาดโดยประมาณตามแนวโรงรถ</div></div>
 <div class="compareSwitch"><button id="bare" aria-pressed="false">ก่อนต่อ</button><button id="canopy" aria-pressed="true">หลังต่อ</button></div></div>
+<div class="compareSwitch" style="margin-top:12px"><button id="fitRoof" aria-pressed="true">เต็มแนวถึงรั้ว</button><button id="oldRoof" aria-pressed="false">เดิม 2 × 4.5 ม.</button><button id="checkEdge">มองจากด้านบน</button></div>
+<p class="small" style="margin:8px 0" id="roofFit"></p>
 <div class="shadeTop" style="margin-top:12px"><button id="garageView" aria-pressed="false">ซูมโรงรถ</button><div class="compareSwitch" id="seasons"><button data-d="06-21">21 มิ.ย.</button><button data-d="12-21">21 ธ.ค.</button><button data-d="now">วันนี้</button></div></div>
 <div class="shadeTop roofTime"><b id="roofClock"></b><span class="small" id="roofSun"></span></div>
 <input type="range" min="0" max="1439" value="600" step="1" aria-label="เวลาเปรียบเทียบเงากันสาด" id="roofTime">
@@ -201,11 +203,12 @@ body.inGarage #focusSwitch{display:block}
 <p id="roofMorning"></p>
 <details id="roofDetails"><summary>ปรับขนาดและความสูง · วิธีคิดเงา</summary>
 <div class="roofDims">
-<label>ระยะยื่น <b id="roofLval"></b><input type="range" id="roofL" min="0.5" max="2.7" step="0.1" value="2"></label>
-<label>ความกว้าง <b id="roofWval"></b><input type="range" id="roofW" min="2.5" max="5.8" step="0.1" value="4.5"></label>
+<label>ระยะยื่น <b id="roofLval"></b><input type="range" id="roofL" min="0.5" max="2.82" step="0.01" value="2.82"></label>
+<label>ความกว้าง <b id="roofWval"></b><input type="range" id="roofW" min="2.5" max="6.26" step="0.01" value="6.26"></label>
 <label>สูงจากพื้นถึงใต้แผ่น <b id="roofHval"></b><input type="range" id="roofH" min="2.3" max="3.1" step="0.05" value="2.9"></label>
-<label>เลื่อนจากกลางรถสองคัน <b id="roofOffsetVal"></b><input type="range" id="roofOffset" min="-0.25" max="0.65" step="0.05" value="0"></label>
-</div><button type="button" id="restoreRoof">คืนขนาด 2 × 4.5 ม.</button>
+<label>เลื่อนจากกลางรถสองคัน <b id="roofOffsetVal"></b><input type="range" id="roofOffset" min="-0.25" max="0.65" step="0.005" value="0.125"></label>
+</div><button type="button" id="restoreRoof">คืนค่าเต็มแนว · สูง 2.90 ม.</button>
+<p>แบบเต็มแนววัดจากขอบนอกเสาซ้ายถึงขอบคอนกรีตฝั่งหลังคาเดิม และจากคานหน้าบ้านถึงแนวประตูรั้ว ขนาดอ้างอิงสัดส่วนในแบบจำลอง ควรวัดหน้างานก่อนสั่งทำ</p>
 <p>จำลองแผ่นทึบสีขาวหนา 12 ซม. ยื่นแนวราบจากขอบคานหน้าบ้าน ตั้งต้นสูง 2.90 ม. เหนือพื้นโรงรถ ตำแหน่งรถและขนาดอาคารเป็นค่าประมาณจากภาพ ใช้ทิศหน้าบ้าน 79° และพิกัดโดยประมาณในภาคกลาง</p>
 <p>ตัวเลขคือสัดส่วนพื้นที่ที่พ้นแดดตรง ซ้ายและขวานับจากถนนเมื่อมองเข้าหาบ้าน คำนวณจากแนวแสงตัดกับตัวบ้าน เสา ชายคา และแผ่นกันสาด เทียบเฉพาะผิวกระจกหน้าเอียงและฝากระโปรงของรถจำลองสองคัน พื้นที่จอดรถเปล่ากว้าง 5.85 ม. ลึก 5.50 ม. คำนวณโดยยกรถออก</p>
 <p>ค่าเฉลี่ยช่วงเช้าให้น้ำหนักเวลาเท่ากันทุก 5 นาที ไม่รวมเงาต้นไม้ รั้ว รถคันข้างเคียง บ้านข้างเคียง แสงกระจายหรือความโปร่งแสงของวัสดุ การเปลี่ยนสภาพฟ้าใช้กับกำลังผลิตโซลาร์เท่านั้น ตัวเลขเงาใช้เปรียบเทียบแนวแดดเมื่อมีแดดตรง ไม่ได้ประเมินอุณหภูมิหรือความแข็งแรงของโครงสร้าง</p>
@@ -495,8 +498,14 @@ function ball(c,x,y,z,w,d,h,k=8,l=5){
  }
 }
 const chalk=0xf9f8eb,wall=0xe2e4dd,trim=0xc18a52,wood=0xdfa264,glaze=0x345959,steel=0x53606c,tile=0x697787,pale=0x99a4ad,ink=0x203746
-const aw={on:true,w:4.5,d:2,h:2.90,shift:0}
+// All canopy, drive and gate coordinates share the same model reference planes.
 const bayCenter=-3.705,edgeY=-4.34,slab=.12
+const pierX=-6.53,pierW=.36,spanLeft=pierX-pierW/2,spanRight=-.45,gateY=-7.16
+const mm=n=>Math.round(n*1000)/1000
+const fitted={w:mm(spanRight-spanLeft),d:mm(edgeY-gateY),shift:mm((spanRight+spanLeft)/2-bayCenter)}
+const previous={w:4.5,d:2,shift:0}
+const aw={on:true,...fitted,h:2.90}
+const sameSize=spec=>['w','d','shift'].every(k=>aw[k]===spec[k])
 let closeBay=false,shadeKey='',morningKey=''
 function awBox(){
  let x=bayCenter+aw.shift
@@ -523,8 +532,8 @@ function buildRoof(){
 const originalBoxes=[
  [-6.76,6.76,-1,3.8,.11,6.25],[-.25,6.75,-3.7,-.8,.11,6.25],
  [-6.78,6.78,-3.7,-1.24,3.11,6.24],[-6.895,6.475,-4.34,-3.56,3.04,3.27],
- [-6.71,-6.35,-3.76,-3.30,.14,3.18],[-.5,-.14,-3.76,-3.30,.14,3.18],
- [-7.3,7.3,-4.38,4.38,6.22,6.27],[-.445,6.505,-4.74,-3.74,2.62,2.98]
+ [spanLeft,pierX+pierW/2,-3.76,-3.30,.14,3.18],[-.5,-.14,-3.76,-3.30,.14,3.18],
+ [-7.3,7.3,-4.38,4.38,6.22,6.27],[spanRight,6.50,-4.74,-3.74,2.62,2.98]
 ]
 const inv=v=>1/(Math.abs(v)<1e-9?1e-9:v)
 function shadeData(m,renderPlan=false,res=1){
@@ -543,7 +552,13 @@ function shadeData(m,renderPlan=false,res=1){
  if(g){
  g.clearRect(0,0,560,384);g.fillStyle='#516b66';g.font='500 23px sans-serif';g.textAlign='center'
  g.fillText('ผนังโรงรถ',280,25)
- g.fillText('ถนนหน้าบ้าน',280,374)
+ g.fillText('แนวรั้ว · ถนนหน้าบ้าน',280,377)
+ g.fillStyle='#ae8762';g.fillRect(X(-7),Y(gateY)-2,7.3*58,5)
+ g.fillStyle='#839699';g.fillRect(X(spanLeft),Y(-3.30),pierW*58,.46*58)
+ g.fillRect(X(spanRight),Y(-3.74),1.4*58,58)
+ g.fillStyle='#29443f';g.font='500 20px sans-serif'
+ g.fillText('เสาซ้าย',X(-7.35),Y(-3.67))
+ g.fillText('หลังคาเดิม',X(.26),Y(-3.52))
  }
  function patch(cx,width,y0,y1,z0,z1,count,paint=false){
  let before=0,after=0,area=0
@@ -617,9 +632,13 @@ function refreshRoof(){
  morningKey=key
  const [b,a]=morning()
  show('roofMorning','ช่วง 07:00–12:00 น. กระจกหน้าสองคันอยู่ในร่มเฉลี่ย '+ratioFormat(b)+' ก่อนต่อ และ '+ratioFormat(a)+' หลังต่อ')
- show('roofSize','ยื่น '+Number(aw.d.toFixed(2))+' ม. × กว้าง '+aw.w+' ม. · '+Number((aw.w*aw.d).toFixed(2))+' ตร.ม.')
- show('roofLval',aw.d.toFixed(1)+' ม.');show('roofWval',aw.w.toFixed(1)+' ม.');show('roofHval',aw.h.toFixed(2)+' ม.')
- show('roofOffsetVal',aw.shift?(aw.shift<0?'ซ้าย ':'ขวา ')+Math.round(Math.abs(aw.shift)*100)+' ซม.':'กึ่งกลาง')
+ $('fitRoof').setAttribute('aria-pressed',String(sameSize(fitted)))
+ $('oldRoof').setAttribute('aria-pressed',String(sameSize(previous)))
+ const gap=Math.round((fitted.d-aw.d)*100)
+ show('roofFit',sameSize(fitted)?'ขอบนอกเสาซ้ายถึงริมพื้นคอนกรีตชิดหลังคาเดิม · ปลายเสมอรั้ว':(gap?'ปลายห่างแนวรั้ว '+gap+' ซม.':'ปลายเสมอรั้ว')+' · ขนาดตามแบบจำลอง')
+ show('roofSize','ยื่นประมาณ '+Number(aw.d.toFixed(2))+' ม. × กว้าง '+aw.w+' ม. · '+Number((aw.w*aw.d).toFixed(2))+' ตร.ม.')
+ show('roofLval',aw.d.toFixed(2)+' ม.');show('roofWval',aw.w.toFixed(2)+' ม.');show('roofHval',aw.h.toFixed(2)+' ม.')
+ show('roofOffsetVal',aw.shift?(aw.shift<0?'ซ้าย ':'ขวา ')+Math.round(Math.abs(aw.shift)*1000)/10+' ซม.':'กึ่งกลาง')
  pressed('seasons',b=>b.dataset.d==='now'?date===today():date.endsWith(b.dataset.d)&&date!==today())
  }
  const fullKey=[key,t,aw.on].join(',')
@@ -668,8 +687,20 @@ function attachRoof(){
  $('roofTime').oninput=e=>{stop();t=+e.target.value;update()}
  const sliders={roofL:'d',roofW:'w',roofH:'h',roofOffset:'shift'}
  for(let [id,k] of Object.entries(sliders))$(id).oninput=e=>{aw[k]=+e.target.value;setRoof(true)}
- $('restoreRoof').onclick=()=>{for(let [id,k] of Object.entries(sliders)){const l=$(id);l.value=l.defaultValue;aw[k]=+l.value}setRoof(true)}
- if(location.hash==='#garage'||location.search==='?view=garage')goGarage()
+ function useSize(spec){
+ Object.assign(aw,spec)
+ for(let [id,k] of Object.entries(sliders))$(id).value=aw[k]
+ setRoof(true)
+ }
+ $('fitRoof').onclick=()=>useSize(fitted)
+ $('oldRoof').onclick=()=>useSize(previous)
+ $('restoreRoof').onclick=()=>useSize({...fitted,h:2.90})
+ $('checkEdge').onclick=()=>{
+ if(closeBay&&pitch===90&&azim===0)goGarage()
+ else{setClose(true);azim=0;pitch=90;zoom=1.14;pressed('views',()=>false);redraw(false)}
+ $('model').scrollIntoView({block:'nearest'})
+ }
+ if(location.hash==='#garage'||new URLSearchParams(location.search).get('view')==='garage')goGarage()
  window.addEventListener('hashchange',()=>{if(location.hash==='#garage')goGarage()})
 }
 
@@ -680,14 +711,14 @@ function house(){
  cube(0xc4ccc7,1,-9.1,.04,22,2.8,.045);cube(0xc4ccc7,10.52,-.7,.04,2.96,14.1,.045)
  for(let i=0;i<22;i++)cube(0xe5e5d9,i-9.5,-7.57,.07,.975,.47,.08)
  for(let i=0;i<14;i++)cube(0xe5e5d9,9.04,i-7,.07,.47,.97,.08)
- cube(0xdadacf,-3.66,-4.65,.08,6.36,6.1,.09)
+ cube(0xdadacf,(spanRight-6.84)/2,-4.65,.08,6.84+spanRight,6.1,.09)
  for(let i=0;i<6;i++)cube(0xe2e1ce,1.1,-7+i*.59,.07,1.46,.51,.08)
  cube(wall,0,1.4,.11,13.52,4.8,6.14)
  cube(wall,3.25,-2.25,.11,7,2.9,6.14)
  cube(wall,0,-2.47,3.11,13.56,2.46,3.13)
  cube(chalk,-.21,-3.95,3.04,13.37,.78,.23)
  cube(0xc6cec9,-3.56,-.99,.17,6.04,.21,2.85)
- for(let x of [-6.53,-.32])cube(wall,x,-3.53,.14,.36,.46,3.04)
+ for(let x of [pierX,-.32])cube(wall,x,-3.53,.14,pierW,.46,3.04)
  buildRoof()
  function win(x,y,z,w,h,dir=-1){
   cube(chalk,x,y,z,w,.13,h)
@@ -706,7 +737,7 @@ function house(){
  cube(0x947556,x,-3.78,z,1.74,.08,2.55)
  for(let i=0;i<=9;i++)cube(wood,x-.86+i*.19,-3.87,z,.06,.11,2.55)
  for(let i=0;i<=13;i++)cube(wood,x,-3.87,z+i*.194,1.76,.12,.062)}
- for(let i=0;i<7;i++)cube(tile,3.03,-3.82-i*.14,2.95-i*.054,6.95,.16,.1)
+ for(let i=0;i<7;i++)cube(tile,spanRight+6.95/2,-3.82-i*.14,2.95-i*.054,6.95,.16,.1)
  cube(chalk,1.31,-4.11,.15,2.97,.81,.17)
  const peak=6.26+4.34*tan(beta)
  for(let s of [-1,1]){
@@ -741,8 +772,8 @@ function house(){
  car(-5.11,0xeeeeea);car(-2.3,0x47545c)
  cube(wall,-9.48,-.61,.09,.18,13.64,1.78);cube(wall,-.34,6.01,.09,18.36,.18,1.72)
  for(let x of [-9.34,-6.99,-.39,.22,1.98,5.76,8.77])cube(wall,x,-7.19,.09,.24,.25,1.53)
- for(let z of [.3,1.48]){cube(trim,-.26,-7.16,z,18.21,.068,.06);cube(trim,8.81,-.54,z,.061,13.33,.064)}
- for(let i=0;i<73;i++)cube(trim,-9.33+i*.25,-7.16,.31,.032,.045,1.16)
+ for(let z of [.3,1.48]){cube(trim,-.26,gateY,z,18.21,.068,.06);cube(trim,8.81,-.54,z,.061,13.33,.064)}
+ for(let i=0;i<73;i++)cube(trim,-9.33+i*.25,gateY,.31,.032,.045,1.16)
  for(let i=0;i<50;i++)cube(trim,8.81,-7.06+i*.26,.31,.04,.032,1.15)
  cube(wall,-.3,-7.15,.15,.8,.37,1.41)
  cube(0x628954,5.41,-6.39,.1,6.15,.92,.99)
@@ -873,6 +904,7 @@ function paint(fast){
  compass()
 }
 function redraw(fast=true){
+ show('checkEdge',closeBay&&pitch===90&&azim===0?'กลับมุมเฉียง':'มองจากด้านบน')
  clearTimeout(settle)
  if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;paint(fast)})}
  if(fast)settle=setTimeout(()=>redraw(false),145)
