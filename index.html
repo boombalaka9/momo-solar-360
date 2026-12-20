@@ -161,12 +161,20 @@ body.inGarage #focusSwitch{display:block}
 @media(max-width:1080px) and (min-width:801px){.shadeSplit{gap:10px;grid-template-columns:.87fr 1.13fr}.roofTable{font-size:.8rem}#garagePanel{padding:14px}#garagePanel button{padding:5px 8px}}
 @media(max-width:640px){#garagePanel{padding:14px;margin-top:10px}.shadeSplit{grid-template-columns:1fr;gap:6px}#garagePanel button{padding:6px 8px;font-size:.82rem}.roofTable{font-size:.89rem}.roofTable th,.roofTable td{padding:6px 3px}#garagePanel .hourStrip button{font-size:.75rem}.shadeKeys{font-size:.8rem}#shadowPlan{max-width:305px}.roofDims{grid-template-columns:1fr;gap:5px}#focusSwitch{top:15px;left:auto;right:83px;transform:none}#focusSwitch button{font-size:.81rem;padding:5px 8px}body.inGarage #clock{font-size:1.15rem}#roofClock{font-size:.92rem}}
 @media(max-width:380px){#garagePanel button{padding:5px 6px}.compareSwitch{gap:3px}#roofSun{font-size:.75rem}#focusSwitch{right:69px}#focusSwitch button{font-size:.72rem}body.inGarage #compass{width:68px!important;height:68px!important}}
+#streetBar{padding:12px 15px;margin-top:10px}
+#streetModes{display:flex;gap:6px;flex-wrap:wrap}
+#streetBar button,#streetBar select{font-size:.88rem;padding:5px 10px;min-height:36px}
+#streetBar label{font-size:.85rem;display:flex;align-items:center;gap:6px}
+#streetNote{margin-top:8px;color:#47635c;font-size:.87rem}
+body.streetFocus .stamp{background:#ffffffda;border-radius:10px;padding:5px 10px}
+body.streetFocus #floatW,body.streetFocus #stampEnergy,body.streetFocus .hint{display:none}
+@media(max-width:600px){#streetBar{padding:10px}#streetModes{display:grid;grid-template-columns:1fr 1fr;width:100%}#streetBar button{font-size:.83rem}body.streetFocus #clock{font-size:1.12rem}.streetFocus .stamp{padding:4px 7px}}
 </style>
 <header><div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#123e37" rx="12"/><circle cx="26" cy="12" r="5" fill="#ffbc4f"/><path d="M5 24L17 14L29 24M10 22V31H24V22M29 22L35 27" fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="2.4"/></svg><div>Momo Solar <span>360°</span></div></div><div class="muted">โซลาร์บ้าน · 6.5 kWp</div></header>
 <main>
 <div>
 <section class="scene">
-<canvas id="model" aria-label="บ้านจำลองสามมิติ ใช้ปุ่มลูกศรหมุนและปรับมุม ปุ่มบวกลบเพื่อซูม" tabindex="0"></canvas>
+<canvas id="model" aria-label="แบบจำลองบ้านโซล่าและบ้านตรงข้าม ใช้ปุ่มลูกศรหมุนและปรับมุม ปุ่มบวกลบเพื่อซูม" tabindex="0"></canvas>
 <div class="stamp"><div id="clock">10:00</div><div id="dayText" class="muted"></div><div id="floatW" style="margin-top:5px;background:#173c38;color:white;padding:4px 10px;border-radius:9px;font-size:.9rem"></div><div id="stampEnergy"></div></div>
 <div class="hint" id="hint">ลากเพื่อหมุน 360° · เลื่อนหรือจีบเพื่อซูม</div>
 <div id="focusSwitch"><button id="toggleClose">ดูก่อนต่อ</button></div>
@@ -174,8 +182,13 @@ body.inGarage #focusSwitch{display:block}
 <div class="viewset" id="views"><button data-v="main" aria-pressed="true">มุมโดรน</button><button data-v="front">หน้าบ้าน</button><button data-v="rear">หลังบ้าน</button><button data-v="up">มุมบน</button></div>
 <div class="tools"><button id="expand" title="ขยายภาพ" aria-label="ขยายภาพ"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 7V2H7M13 2H18V7M2 13V18H7M13 18H18V13"/></svg></button><button id="plus" aria-label="ซูมเข้า">+</button><button id="minus" aria-label="ซูมออก">−</button><button id="reset" title="คืนมุมเริ่มต้น" aria-label="คืนมุมเริ่มต้น">↺</button></div>
 </section>
+<section class="panel" id="streetBar">
+<div class="shadeTop"><div id="streetModes">
+<button data-scene="pair">สองบ้าน</button><button data-scene="solar">บ้านโซล่า</button><button data-scene="across">บ้านตรงข้าม</button><button data-scene="cars">ดูรถฝั่งตรงข้าม</button>
+</div><label>ระยะ 8 ม. <select id="spacing"><option value="gate">รั้วถึงรั้ว</option><option value="beam">คานถึงคาน</option></select></label></div>
+<p id="streetNote"></p></section>
 <section id="garagePanel" class="panel">
-<div class="shadeTop"><div><h2>กันสาดโรงรถ</h2><div class="small" id="roofSize">ขนาดโดยประมาณตามแนวโรงรถ</div></div>
+<div class="shadeTop"><div><h2>กันสาดโรงรถบ้านโซล่า</h2><div class="small" id="roofSize">ขนาดโดยประมาณตามแนวโรงรถ</div></div>
 <div class="compareSwitch"><button id="bare" aria-pressed="false">ก่อนต่อ</button><button id="canopy" aria-pressed="true">หลังต่อ</button></div></div>
 <div class="compareSwitch" style="margin-top:12px"><button id="fitRoof" aria-pressed="true">เต็มแนวถึงรั้ว</button><button id="oldRoof" aria-pressed="false">เดิม 2 × 4.5 ม.</button><button id="checkEdge">มองจากด้านบน</button></div>
 <p class="small" style="margin:8px 0" id="roofFit"></p>
@@ -212,7 +225,7 @@ body.inGarage #focusSwitch{display:block}
 <p>แบบเต็มแนววัดจากขอบนอกเสาซ้ายถึงขอบคอนกรีตฝั่งหลังคาเดิม และจากคานหน้าบ้านถึงแนวประตูรั้ว ขนาดอ้างอิงสัดส่วนในแบบจำลอง ควรวัดหน้างานก่อนสั่งทำ</p>
 <p>จำลองแผ่นทึบสีขาวหนา 12 ซม. ยื่นแนวราบจากขอบคานหน้าบ้าน ตั้งต้นสูง 2.90 ม. เหนือพื้นโรงรถ จอดรถทั้งคู่หันหน้าออก วัดระยะจากกันชนหน้าถึงขอบด้านในของประตูรั้วเมื่อปิด ขนาดรถและอาคารเป็นค่าประมาณจากภาพ ใช้ทิศหน้าบ้าน 79° และพิกัดโดยประมาณในภาคกลาง</p>
 <p>ตัวเลขคือสัดส่วนพื้นที่ที่พ้นแดดตรง ซ้ายและขวานับจากถนนเมื่อมองเข้าหาบ้าน คำนวณจากแนวแสงตัดกับตัวบ้าน เสา ชายคา และแผ่นกันสาด เทียบเฉพาะผิวกระจกหน้าเอียงและฝากระโปรงของรถจำลองสองคัน พื้นที่จอดรถเปล่ากว้าง 5.85 ม. ลึก 5.50 ม. คำนวณโดยยกรถออก</p>
-<p>ค่าเฉลี่ยช่วงเช้าให้น้ำหนักเวลาเท่ากันทุก 5 นาที ไม่รวมเงาต้นไม้ รั้ว รถคันข้างเคียง บ้านข้างเคียง แสงกระจายหรือความโปร่งแสงของวัสดุ การเปลี่ยนสภาพฟ้าใช้กับกำลังผลิตโซลาร์เท่านั้น ตัวเลขเงาใช้เปรียบเทียบแนวแดดเมื่อมีแดดตรง ไม่ได้ประเมินอุณหภูมิหรือความแข็งแรงของโครงสร้าง</p>
+<p>ค่าเฉลี่ยช่วงเช้าให้น้ำหนักเวลาเท่ากันทุก 5 นาที รวมเงาอาคารและกันสาดฝั่งตรงข้ามทั้งก่อนและหลังต่อ ตัวเลขผลิตไฟจากแผงยังใช้แบบจำลองเดิม ไม่รวมเงาบ้านตรงข้ามบนแผง การคำนวณเงาโรงรถไม่รวมต้นไม้ รั้ว รถคันข้างเคียง อาคารอื่น แสงกระจายหรือความโปร่งแสงของวัสดุ การเปลี่ยนสภาพฟ้าใช้กับกำลังผลิตโซลาร์เท่านั้น ตัวเลขเงาใช้เปรียบเทียบแนวแดดเมื่อมีแดดตรง ไม่ได้ประเมินอุณหภูมิหรือความแข็งแรงของโครงสร้าง</p>
 </details>
 </section>
 <section class="timeline panel" id="timeGraph">
@@ -519,7 +532,7 @@ function awBox(){
  let x=bayCenter+aw.shift
  return [x-aw.w/2,x+aw.w/2,edgeY-aw.d,edgeY,.17+aw.h,.17+aw.h+slab]
 }
-function buildRoof(){
+function buildRoof(aw){
  if(!aw.on)return
  const x=bayCenter+aw.shift,y=edgeY-aw.d/2,z=.17+aw.h
  const snow=0xfdfefb, pearl=0xe6ebe6
@@ -543,6 +556,18 @@ const originalBoxes=[
  [spanLeft,pierX+pierW/2,-3.76,-3.30,.14,3.18],[-.5,-.14,-3.76,-3.30,.14,3.18],
  [-7.3,7.3,-4.38,4.38,6.22,6.27],[spanRight,6.50,-4.74,-3.74,2.62,2.98]
 ]
+let sceneMode='solar',acrossY=2*gateY-8,shadowBoxes=[],solarEnd=0,otherEnd=0
+function refreshStreet(){
+ acrossY=2*($('spacing').value==='beam'?edgeY:gateY)-8
+ const acrossBoxes=[...originalBoxes,[spanLeft,spanRight,gateY,edgeY,3.07,3.19]]
+ shadowBoxes=originalBoxes.concat(acrossBoxes.map(([a,b,c,d,e,f])=>[-b,-a,acrossY-d,acrossY-c,e,f]))
+ // Approximate both pitches with horizontal bands for the garage ray test.
+ for(let j=0;j<32;j++){
+ const a=j*4.38/32,b=(j+1)*4.38/32
+ const z=6.26+(4.34-(a+b)/2)*tan(beta)
+ for(let s of [-1,1])shadowBoxes.push([-7.3,7.3,acrossY+(s<0?-b:a),acrossY+(s<0?-a:b),6.20,z])
+ }
+}
 const inv=v=>1/(Math.abs(v)<1e-9?1e-9:v)
 function shadeData(m,renderPlan=false,res=1){
  const p=sun(m)
@@ -555,6 +580,10 @@ function shadeData(m,renderPlan=false,res=1){
  const l=sx*lo,r=sx*hi
  return [b[0]-Math.max(l,r),b[1]-Math.min(l,r)]
  }
+ const blockers=shadowBoxes.filter(b=>{
+ const y0=b[2]+Math.min(0,-sy*(b[5]-.17)*iz), y1=b[3]+Math.max(0,-sy*(b[5]-.17)*iz)
+ return y0<=-1.3&&y1>=-7.1
+ })
  const g=renderPlan?$('shadowPlan').getContext('2d'):null
  const X=x=>280+(x+3.425)*58,Y=y=>173-(y+4.35)*58
  if(g){
@@ -575,7 +604,7 @@ function shadeData(m,renderPlan=false,res=1){
  let u=(j+.5)/n,y=y0+u*(y1-y0),z=z0+(z1-z0)*u,w=typeof width==='number'?width:width(u)
  let left=cx-w/2,right=cx+w/2,old=[]
  if(p.z<=slope*sy)old.push([left,right])
- else for(const b of originalBoxes){
+ else for(const b of blockers){
  const q=aabb(b,y,z)
  if(q&&q[1]>left&&q[0]<right)old.push([Math.max(q[0],left),Math.min(q[1],right)])
  }
@@ -643,7 +672,7 @@ function morning(){
  return [pre/howMany,post/howMany]
 }
 function refreshRoof(){
- let key=[date,aw.d,aw.w,aw.h,aw.shift,park.cm].join(',')
+ let key=[date,aw.d,aw.w,aw.h,aw.shift,park.cm,acrossY,beta].join(',')
  if(morningKey!==key){
  morningKey=key
  const clearance=park.cm+' ซม.'
@@ -688,7 +717,22 @@ function setRoof(on){
  show('toggleClose',on?'ดูก่อนต่อ':'ดูหลังต่อ')
  house();refreshRoof();redraw()
 }
+function streetNote(){
+ pressed('streetModes',b=>b.dataset.scene===sceneMode)
+ document.body.classList.toggle('streetFocus',sceneMode!=='solar')
+ const note=sceneMode==='solar'?'บ้านโซล่า 79° · คำนวณเงาโรงรถรวมบ้านตรงข้าม':
+ sceneMode==='pair'?'บ้านโซล่า 79° · บ้านตรงข้าม 259° · ระหว่างรั้ว '+mm(2*gateY-acrossY)+' ม. · ระหว่างคาน '+mm(2*edgeY-acrossY)+' ม.':
+ 'บ้านตรงข้าม 259° · กันสาดเต็มแนว ไม่มีแผง · เก๋งแดงและ MINI สีน้ำทะเล'
+ show('streetNote',note)
+}
+function streetView(mode){
+ setClose(false);sceneMode=mode
+ const states={pair:[121,29,1.14],across:[159,17,1.13],cars:[164,9,1.18],solar:[-41,38,1]}
+ ;[azim,pitch,zoom]=states[mode]
+ pressed('views',b=>mode==='solar'&&b.dataset.v==='main');streetNote();redraw(false)
+}
 function setClose(flag){
+ sceneMode='solar';streetNote()
  closeBay=flag;document.body.classList.toggle('inGarage',flag)
  $('garageView').setAttribute('aria-pressed',String(flag));show('garageView',flag?'ดูบ้านทั้งหลัง':'ซูมโรงรถ')
 }
@@ -726,15 +770,40 @@ function attachRoof(){
  else{setClose(true);azim=0;pitch=90;zoom=1.14;pressed('views',()=>false);redraw(false)}
  $('model').scrollIntoView({block:'nearest'})
  }
- if(location.hash==='#garage'||new URLSearchParams(location.search).get('view')==='garage')goGarage()
+ $('streetModes').onclick=e=>{
+ const mode=e.target.closest('button')?.dataset.scene
+ if(mode){streetView(mode);$('model').scrollIntoView({block:'nearest'})}
+ }
+ $('spacing').onchange=()=>{house();streetNote();refreshRoof();redraw(false)}
+ if(location.hash==='#garage')goGarage()
+ else{
+ const mode=new URLSearchParams(location.search).get('view')
+ if(mode==='garage')goGarage()
+ else streetView(['across','cars','solar'].includes(mode)?mode:'pair')
+ }
  window.addEventListener('hashchange',()=>{if(location.hash==='#garage')goGarage()})
 }
 
 function house(){
- faces=[];seed=700
- cube(0x93ae96,1,-2,-.56,22,17,.57)
+ faces=[];refreshStreet()
+ lot(false);solarEnd=faces.length
+ lot(true);otherEnd=faces.length
+ // Rotate the same house 180 degrees about the middle of the street.
+ for(let i=solarEnd;i<otherEnd;i++){
+ const f=faces[i]
+ f.v=f.v.map(([x,y,z])=>[-x,acrossY-y,z])
+ f.n=[-f.n[0],-f.n[1],f.n[2]]
+ }
+ const gap=2*gateY-acrossY
+ cube(0xc4ccc7,0,acrossY/2,.01,24,gap-.76,.068)
+ cube(0x95ada0,0,acrossY/2,-.56,24,gap-.76,.57)
+ for(let i=-2;i<=2;i++)cube(0xb1bcb7,4.5*i,acrossY/2,.078,.024,gap-.97,.002)
+}
+function lot(other){
+ seed=700
+ cube(0x93ae96,1,-.80,-.56,22,14.60,.57)
  cube(0xa6c576,-.4,-.58,0,18.9,13.65,.06)
- cube(0xc4ccc7,1,-9.1,.04,22,2.8,.045);cube(0xc4ccc7,10.52,-.7,.04,2.96,14.1,.045)
+ cube(0xc4ccc7,10.52,-.7,.04,2.96,14.1,.045)
  for(let i=0;i<22;i++)cube(0xe5e5d9,i-9.5,-7.57,.07,.975,.47,.08)
  for(let i=0;i<14;i++)cube(0xe5e5d9,9.04,i-7,.07,.47,.97,.08)
  cube(0xdadacf,(spanRight-6.84)/2,-4.65,.08,6.84+spanRight,6.1,.09)
@@ -745,7 +814,7 @@ function house(){
  cube(chalk,-.21,-3.95,3.04,13.37,.78,.23)
  cube(0xc6cec9,-3.56,-.99,.17,6.04,.21,2.85)
  for(let x of [pierX,-.32])cube(wall,x,-3.53,.14,pierW,.46,3.04)
- buildRoof()
+ buildRoof(other?{...fitted,h:2.9,on:true}:aw)
  function win(x,y,z,w,h,dir=-1){
   cube(chalk,x,y,z,w,.13,h)
   cube(glaze,x,y+dir*.074,z+.085,w-.15,.045,h-.17)
@@ -777,7 +846,7 @@ function house(){
   plane(tile,-7.3,0,14.6,4.38,0)
   for(let j=0;j<82;j++)plane(0x81909b,-7.28+j*.178,0,.059,4.38,.014)
   for(let j=1;j<14;j++)plane(steel,-7.3,j*.31,14.6,.026,.024)
-  for(let j=0;j<5;j++){
+  if(!other)for(let j=0;j<5;j++){
    let x=-6.57+j*1.31,w=1.295,y=.65,d=2.42*cos(beta)
    plane(pale,x,y,w,d,.127);plane(0x112945,x+.029,y+.032,w-.058,d-.064,.146)
    for(let k=1;k<12;k++)plane(k===6?0x99b7ce:0x3d5d7c,x+.025,y+k*d/12,w-.05,k===6?.029:.011,.16)
@@ -800,7 +869,8 @@ function house(){
   for(let y of [front+.925,front+3.485])ball(0x263138,x+s*.932,y,.51,.17,.36,.36)
  }
  }
- car(-5.11,0xeeeeea);car(-2.3,0x47545c)
+ if(other){visitorCar(-5.11,false);visitorCar(-2.30,true)}
+ else{car(-5.11,0xeeeeea);car(-2.3,0x47545c)}
  cube(wall,-9.48,-.61,.09,.18,13.64,1.78);cube(wall,-.34,6.01,.09,18.36,.18,1.72)
  for(let x of [-9.34,-6.99,-.39,.22,1.98,5.76,8.77])cube(wall,x,-7.19,.09,.24,.25,1.53)
  for(let z of [.3,1.48]){cube(trim,-.26,gateY,z,18.21,railDepth,.06);cube(trim,8.81,-.54,z,.061,13.33,.064)}
@@ -816,6 +886,55 @@ function house(){
  }
  tree(7.67,-4.55,3.01);tree(7.74,3.65,3.51);tree(-8.39,4.79,4.13);tree(-8.28,.16,3.87);tree(-3.44,5.12,3.22)
 }
+// Local coordinates start at the front bumper. The opposite driveway is fixed.
+function visitorCar(cx,mini){
+ const blue=0x13b3c1,red=0xe03937,paint=mini?blue:red,roof=mini?0xf7f5e6:paint
+ const metal=0xc2cfd3,rubber=0x1c272d,glass=0x294455
+ const y=gateInside+.38,L=mini?3.87:4.52,w=mini?.885:.927
+ function box(c,x,d,z,W,D,H){cube(c,cx+x,y+d,z,W,D,H)}
+ function bulb(c,x,d,z,W,D,H){ball(c,cx+x,y+d,z,W,D,H,12,7)}
+ function band(c,rings){
+ const shape=([d,b,h,z])=>[[-b+.095,z],[b-.095,z],[b,z+.085],[b,h-.074],[b-.089,h],[-b+.089,h],[-b,h-.074],[-b,z+.085]].map(([x,a])=>[cx+x,y+d,a])
+ let row=shape(rings[0]);face(c,...row)
+ for(const ring of rings.slice(1)){
+ const next=shape(ring)
+ for(let i=0;i<8;i++)face(c,row[i],next[i],next[(i+1)%8],row[(i+1)%8])
+ row=next
+ }
+ face(c,...row.reverse())
+ }
+ band(paint,[[0,w-.15,.916,.50],[.13,w-.035,1.005,.41],[.67,w,1.09,.395],[L-.53,w,1.094,.395],[L-.07,w-.048,1.02,.43],[L,w-.11,.97,.48]])
+ const a=mini?.99:1.14,b=mini?1.42:1.98,c=mini?3.43:3.16,d=mini?3.69:4.01,h=mini?1.67:1.56
+ band(glass,[[a,w-.044,1.12,1],[b,w-.115,h,1.02],[c,w-.115,h,1.02],[d,w-.05,1.12,1]])
+ band(roof,[[b-.04,w-.13,h+.064,h-.027],[b+.17,w-.111,h+.105,h-.03],[c-.13,w-.11,h+.1,h-.03],[c+.04,w-.13,h+.066,h-.03]])
+ box(rubber,0,.065,.43,w*1.67,.126,.12)
+ box(metal,0,.026,.545,mini?1.01:1.28,.069,.346)
+ box(rubber,0,.014,.569,mini?.965:1.23,.068,.295)
+ for(let j=0;j<4;j++)box(0x657681,0,-.021,.603+.065*j,mini?.88:1.13,.01,.014)
+ box(chalk,0,-.028,.618,.375,.01,.099)
+ for(let side of [-1,1]){
+ box(rubber,side*(w-.11),(b+c)/2,1.085,.039,.09,h-1.09)
+ box(rubber,side*w,L/2,.387,.03,L-1.21,.075)
+ box(metal,side*w,2.1,.948,.026,.164,.032)
+ bulb(mini?roof:paint,side*(w+.015),a+.21,1.13,.125,.084,.066)
+ if(mini){
+ bulb(rubber,side*.615,.072,.87,.168,.111,.17)
+ bulb(metal,side*.615,.049,.87,.147,.103,.15)
+ bulb(0xfff9dc,side*.615,.023,.87,.12,.094,.12)
+ }else{
+ box(0xfff6d2,side*.586,.019,.82,.405,.072,.107)
+ box(0xf9af52,side*.802,.083,.815,.06,.08,.1)
+ }
+ box(0x94152e,side*.58,L-.024,.82,.362,.065,.14)
+ for(let axle of [mini?.70:.87,L-(mini?.67:.92)]){
+ const x=side*(w-.045)
+ bulb(rubber,x,axle,.495,.153,.332,.332)
+ bulb(metal,x+side*.106,axle,.495,.063,.219,.219)
+ bulb(0x5e707d,x+side*.15,axle,.495,.034,.12,.12)
+ }
+ }
+}
+
 function view(a,e,s,x,y){
  let X=[cos(a),sin(a),0],Y=[sin(a)*sin(e),-cos(a)*sin(e),-cos(e)],Z=[sin(a)*cos(e),-cos(a)*cos(e),sin(e)]
  return {X,Y,Z,s,x,y,pt:p=>[x+s*dot(X,p),y+s*dot(Y,p),dot(Z,p)]}
@@ -828,7 +947,11 @@ function raster(v,W,H,depth,pixels,light,shadow,N){
  hx=dot(light.X,v.Y)*k;hy=dot(light.Y,v.Y)*k;hz=dot(light.Z,v.Y)/v.s
  vx=dot(light.X,v.Z)*light.s;vy=dot(light.Y,v.Z)*light.s;vz=dot(light.Z,v.Z)
  }
- for(let f of faces){
+ for(let i=0;i<faces.length;i++){
+ if(pixels&&sceneMode!=='pair'&&i<otherEnd){
+ if(sceneMode==='solar' ? i>=solarEnd : i<solarEnd)continue
+ }
+ let f=faces[i]
  let pts=f.v.map(v.pt),n=f.n,c=f.c
  let brightness=1,base=1
  if(pixels){
@@ -866,17 +989,28 @@ function raster(v,W,H,depth,pixels,light,shadow,N){
  }
  }
 }
-let shadow,shadowKey='',N=896
+let shadow,shadowKey='',N=1216
 function render(W,H,data,fast){
  const p=sun(t),a=bearing-p.az
- const light=view(a,p.alt,N/35,N/2,N/2)
- const sk=[date,t,beta,aw.on,aw.w,aw.d,aw.h,aw.shift,park.cm].join()
+ const light=view(a,p.alt,N/48,N/2,N/2)
+ const mid=[0,acrossY/2,3.5]
+ light.x-=dot(light.X,mid)*light.s;light.y-=dot(light.Y,mid)*light.s
+ light.pt=q=>[light.x+light.s*dot(light.X,q),light.y+light.s*dot(light.Y,q),dot(light.Z,q)]
+ const sk=[date,t,beta,aw.on,aw.w,aw.d,aw.h,aw.shift,park.cm,acrossY].join()
  if(sk!==shadowKey&&light.Z[2]>0){
  shadowKey=sk;shadow=shadow||new Float32Array(N*N);shadow.fill(-100)
  raster(light,N,N,shadow)
  }
  let s=Math.min(W/32,H/(27.5+1.5*clamp((pitch-55)/30,0,1)))*zoom
  let v=view(azim,pitch,s,W*.5,H*.505+s*(2.1*cos(pitch)-.65*sin(pitch)))
+ if(sceneMode!=='solar'){
+ const pair=sceneMode==='pair',cars=sceneMode==='cars'
+ const center=pair?[0,acrossY/2,2.6]:cars?[3.56,acrossY+5.75,1.96]:[0,acrossY+1.9,3.10]
+ const dim=pair?[21.8,14.1-acrossY,8.8]:cars?[10.9,6,6.55]:[21,16,10]
+ const v0=view(azim,pitch,1,0,0),extent=axis=>dot(axis.map(Math.abs),dim)
+ s=Math.min(W*.93/extent(v0.X),H*.83/extent(v0.Y))*zoom
+ v=view(azim,pitch,s,W*.5-s*dot(v0.X,center),H*.49-s*dot(v0.Y,center))
+ }
  if(closeBay){
  s=Math.min(W/12.3,H/8.4)*zoom
  const center=[-3.52,-4.61,2.15]
@@ -911,7 +1045,7 @@ function paint(fast){
  for(let x of points){if(!visible(x)){open=false;continue}if(open)ctx.lineTo(x[0],x[1]);else ctx.moveTo(x[0],x[1]);open=true}
  ctx.stroke();ctx.setLineDash([])
  }
- if(track&&!closeBay&&p.z>=0){
+ if(track&&!closeBay&&sceneMode==='solar'&&p.z>=0){
  let path=[]
  for(let i=0;i<=210;i++)path.push(spot(sun(rise+(set-rise)*i/210)))
  line3(path,'#db8b23',1.6,[5,4])
@@ -931,6 +1065,16 @@ function paint(fast){
   circle(x0+(x-x0)*k,y0+(y-y0)*k,9*r,'#ffac20')
  }
  }
+ }
+ if(sceneMode==='pair'&&pitch>=65){
+ const end=$('spacing').value==='beam'?edgeY:gateY
+ const z=end===edgeY?3.27:1.54,near=v.pt([0,end,z]),far=v.pt([0,acrossY-end,z])
+ const u=(near[0]+far[0])/2,w=(near[1]+far[1])/2
+ ctx.save();ctx.strokeStyle='#183e38';ctx.lineWidth=2*r;ctx.beginPath()
+ ctx.moveTo(...near.slice(0,2));ctx.lineTo(...far.slice(0,2));ctx.stroke()
+ for(const pt of [near,far])circle(pt[0],pt[1],3*r,'#183e38')
+ ctx.fillStyle='#183e38';ctx.fillRect(u-20*r,w-11*r,40*r,22*r)
+ ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 '+(13*r)+'px sans-serif';ctx.fillText('8 ม.',u,w);ctx.restore()
  }
  compass()
 }
@@ -1001,12 +1145,25 @@ $('resetPower').onclick=()=>{stop();for(let inp of $('controlBlock').querySelect
  if(inp.type==='checkbox')inp.checked=inp.defaultChecked;else inp.value=inp.defaultValue
 }recalc();update()}
 function preset(k){
+ if((sceneMode==='across'||sceneMode==='cars')){
+ streetView('across')
+ if(k!=='main'){
+ ;[azim,pitch,zoom]=({front:[180,12,1.11],rear:[0,28,1.1],up:[79,90,1.05]})[k]
+ pressed('views',b=>b.dataset.v===k);redraw(false)
+ }
+ return
+ }
+ if(sceneMode==='pair'&&(k==='up'||k==='main')){
+ streetView('pair')
+ if(k==='up'){azim=90;pitch=90;zoom=1;pressed('views',b=>b.dataset.v===k);redraw(false)}
+ return
+ }
  setClose(false)
  const states={main:[-41,38,1],front:[0,12,1.31],rear:[180,31,1.22],up:[-101,90,1]}
  ;[azim,pitch,zoom]=states[k];pressed('views',b=>b.dataset.v===k);redraw(false)
 }
 $('views').onclick=e=>{let k=e.target.closest('button')?.dataset.v;if(k)preset(k)}
-$('reset').onclick=()=>preset('main')
+$('reset').onclick=()=>streetView(sceneMode)
 function adjust(dx,dy,f=1){
  azim=(azim+dx)%360;pitch=clamp(pitch+dy,1,90);zoom=clamp(zoom*f,.53,3)
  $('hint').style.opacity='0';pressed('views',()=>false);redraw()
@@ -1027,6 +1184,6 @@ canvas.onpointermove=e=>{
 }
 canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>pts.delete(e.pointerId)
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{plot();redraw(false)}).observe(canvas);else window.addEventListener('resize',()=>{plot();redraw(false)})
-attachRoof();house();setDate(today())
+house();attachRoof();setDate(today())
 </script>
 </html>
