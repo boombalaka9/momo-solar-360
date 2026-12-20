@@ -188,7 +188,7 @@ body.inGarage #focusSwitch{display:block}
 <div>
 <div class="small" style="text-align:center" id="roofSummaryLabel">หลังต่อ</div><canvas id="shadowPlan" width="560" height="384" aria-label="แผนผังเงากันสาดเมื่อมองจากบนลงล่าง ถนนอยู่ด้านล่าง"></canvas>
 <div class="shadeKeys"><span><i></i>แดดส่อง</span><span><i></i>ร่มเดิม</span><span><i></i>ร่มเพิ่ม</span></div>
-<div style="text-align:center" class="small">เส้นประคือขอบกันสาดเมื่อเปิดใช้</div></div>
+<div style="text-align:center" class="small"><b id="parkLabel"></b><br>เส้นประคือขอบกันสาดเมื่อเปิดใช้</div></div>
 <div>
 <table class="roofTable">
 <thead><tr><th>ส่วนที่อยู่ในร่ม</th><th>ก่อน</th><th>หลัง</th></tr></thead>
@@ -201,15 +201,16 @@ body.inGarage #focusSwitch{display:block}
 <p class="small" id="roofGround"></p>
 </div></div>
 <p id="roofMorning"></p>
-<details id="roofDetails"><summary>ปรับขนาดและความสูง · วิธีคิดเงา</summary>
+<details id="roofDetails"><summary>ปรับกันสาดและระยะจอด · วิธีคิดเงา</summary>
 <div class="roofDims">
 <label>ระยะยื่น <b id="roofLval"></b><input type="range" id="roofL" min="0.5" max="2.82" step="0.01" value="2.82"></label>
 <label>ความกว้าง <b id="roofWval"></b><input type="range" id="roofW" min="2.5" max="6.26" step="0.01" value="6.26"></label>
 <label>สูงจากพื้นถึงใต้แผ่น <b id="roofHval"></b><input type="range" id="roofH" min="2.3" max="3.1" step="0.05" value="2.9"></label>
 <label>เลื่อนจากกลางรถสองคัน <b id="roofOffsetVal"></b><input type="range" id="roofOffset" min="-0.25" max="0.65" step="0.005" value="0.125"></label>
-</div><button type="button" id="restoreRoof">คืนค่าเต็มแนว · สูง 2.90 ม.</button>
+<label>กันชนหน้าถึงรั้วทั้งสองคัน <b id="gapValue"></b><input type="range" id="parkGap" min="10" max="150" step="5" value="30"></label>
+</div><button type="button" id="restorePark">คืนระยะจอด 30 ซม.</button> <button type="button" id="restoreRoof">คืนค่าเต็มแนว · สูง 2.90 ม.</button>
 <p>แบบเต็มแนววัดจากขอบนอกเสาซ้ายถึงขอบคอนกรีตฝั่งหลังคาเดิม และจากคานหน้าบ้านถึงแนวประตูรั้ว ขนาดอ้างอิงสัดส่วนในแบบจำลอง ควรวัดหน้างานก่อนสั่งทำ</p>
-<p>จำลองแผ่นทึบสีขาวหนา 12 ซม. ยื่นแนวราบจากขอบคานหน้าบ้าน ตั้งต้นสูง 2.90 ม. เหนือพื้นโรงรถ ตำแหน่งรถและขนาดอาคารเป็นค่าประมาณจากภาพ ใช้ทิศหน้าบ้าน 79° และพิกัดโดยประมาณในภาคกลาง</p>
+<p>จำลองแผ่นทึบสีขาวหนา 12 ซม. ยื่นแนวราบจากขอบคานหน้าบ้าน ตั้งต้นสูง 2.90 ม. เหนือพื้นโรงรถ จอดรถทั้งคู่หันหน้าออก วัดระยะจากกันชนหน้าถึงขอบด้านในของประตูรั้วเมื่อปิด ขนาดรถและอาคารเป็นค่าประมาณจากภาพ ใช้ทิศหน้าบ้าน 79° และพิกัดโดยประมาณในภาคกลาง</p>
 <p>ตัวเลขคือสัดส่วนพื้นที่ที่พ้นแดดตรง ซ้ายและขวานับจากถนนเมื่อมองเข้าหาบ้าน คำนวณจากแนวแสงตัดกับตัวบ้าน เสา ชายคา และแผ่นกันสาด เทียบเฉพาะผิวกระจกหน้าเอียงและฝากระโปรงของรถจำลองสองคัน พื้นที่จอดรถเปล่ากว้าง 5.85 ม. ลึก 5.50 ม. คำนวณโดยยกรถออก</p>
 <p>ค่าเฉลี่ยช่วงเช้าให้น้ำหนักเวลาเท่ากันทุก 5 นาที ไม่รวมเงาต้นไม้ รั้ว รถคันข้างเคียง บ้านข้างเคียง แสงกระจายหรือความโปร่งแสงของวัสดุ การเปลี่ยนสภาพฟ้าใช้กับกำลังผลิตโซลาร์เท่านั้น ตัวเลขเงาใช้เปรียบเทียบแนวแดดเมื่อมีแดดตรง ไม่ได้ประเมินอุณหภูมิหรือความแข็งแรงของโครงสร้าง</p>
 </details>
@@ -502,6 +503,13 @@ const chalk=0xf9f8eb,wall=0xe2e4dd,trim=0xc18a52,wood=0xdfa264,glaze=0x345959,st
 const bayCenter=-3.705,edgeY=-4.34,slab=.12
 const pierX=-6.53,pierW=.36,spanLeft=pierX-pierW/2,spanRight=-.45,gateY=-7.16
 const mm=n=>Math.round(n*1000)/1000
+// Reference the inside of the closed gate, with positive y towards the house.
+const railDepth=.068,gateInside=gateY+railDepth/2
+function parking(cm){
+ const front=gateInside+cm/100
+ return {cm,front,hood:front+.04,base:front+.615,top:front+1.645,rear:front+4.33}
+}
+let park=parking(30)
 const fitted={w:mm(spanRight-spanLeft),d:mm(edgeY-gateY),shift:mm((spanRight+spanLeft)/2-bayCenter)}
 const previous={w:4.5,d:2,shift:0}
 const aw={on:true,...fitted,h:2.90}
@@ -592,19 +600,19 @@ function shadeData(m,renderPlan=false,res=1){
  const glass=[],hood=[]
  for(let x of [-5.11,-2.30]){
  if(g){
- g.fillStyle='#e9eff1';g.fillRect(X(x-.98),Y(-1.375),1.96*58,4.29*58)
- g.fillStyle='#b9c9ce';g.fillRect(X(x-.83),Y(-1.8),1.66*58,.28*58)
- g.fillStyle='#254646';g.font='600 21px sans-serif';g.fillText(x<-4?'ซ้าย':'ขวา',X(x),Y(-3.01))
+ g.fillStyle='#e9eff1';g.fillRect(X(x-.98),Y(park.rear),1.96*58,(park.rear-park.front)*58)
+ g.fillStyle='#b9c9ce';g.fillRect(X(x-.83),Y(park.rear-.425),1.66*58,.28*58)
+ g.fillStyle='#254646';g.font='600 21px sans-serif';g.fillText(x<-4?'ซ้าย':'ขวา',X(x),Y(park.rear-1.635))
  }
- if(res!==0)hood.push(patch(x,1.96,-5.665,-5.09,1.04,1.04,60,true))
- const q=patch(x,u=>1.91-.19*u,-5.09,-4.06,1.04,1.55,120,true)
+ if(res!==0)hood.push(patch(x,1.96,park.hood,park.base,1.04,1.04,60,true))
+ const q=patch(x,u=>1.91-.19*u,park.base,park.top,1.04,1.55,120,true)
  glass.push(q)
  if(g){
- g.lineWidth=2;g.strokeStyle='#324e54';g.strokeRect(X(x-.98),Y(-1.375),1.96*58,4.29*58)
- g.beginPath();g.moveTo(X(x-.955),Y(-5.09));g.lineTo(X(x-.86),Y(-4.06));g.lineTo(X(x+.86),Y(-4.06));g.lineTo(X(x+.955),Y(-5.09));g.closePath();g.stroke()
+ g.lineWidth=2;g.strokeStyle='#324e54';g.strokeRect(X(x-.98),Y(park.rear),1.96*58,(park.rear-park.front)*58)
+ g.beginPath();g.moveTo(X(x-.955),Y(park.base));g.lineTo(X(x-.86),Y(park.top));g.lineTo(X(x+.86),Y(park.top));g.lineTo(X(x+.955),Y(park.base));g.closePath();g.stroke()
  g.font='bold 22px sans-serif';g.lineWidth=4;g.strokeStyle='white';g.lineJoin='round'
  const label=Math.round(100*q[+aw.on])+'%'
- g.strokeText(label,X(x),Y(-4.7));g.fillStyle='#173c38';g.fillText(label,X(x),Y(-4.7))
+ g.strokeText(label,X(x),Y(park.base+.39));g.fillStyle='#173c38';g.fillText(label,X(x),Y(park.base+.39))
  }
  }
  if(g){
@@ -612,6 +620,14 @@ function shadeData(m,renderPlan=false,res=1){
  if(aw.on){
  g.setLineDash([9,6]);g.lineWidth=3;g.strokeStyle='#123c36';g.strokeRect(X(roof[0]),Y(edgeY),aw.w*58,aw.d*58);g.setLineDash([])
  }
+ }
+ if(g){
+ const a=Y(park.front),b=Y(gateInside),x=484
+ g.fillStyle='#994619'
+ g.fillRect(x-1.5,a,3,b-a);g.fillRect(x-8,b-1,16,2)
+ g.fillRect(X(-1.32),a-1,x+8-X(-1.32),2)
+ g.font='bold 20px sans-serif';g.textAlign='left'
+ g.fillText(park.cm+' ซม.',x+10,(a+b)/2+6,64)
  }
  const mean=pair=>[0,1].map(i=>(pair[0][i]+pair[1][i])/2)
  return {ground,lg:glass[0],rg:glass[1],glass:mean(glass),hood:res===0?null:mean(hood)}
@@ -627,9 +643,13 @@ function morning(){
  return [pre/howMany,post/howMany]
 }
 function refreshRoof(){
- let key=[date,aw.d,aw.w,aw.h,aw.shift].join(',')
+ let key=[date,aw.d,aw.w,aw.h,aw.shift,park.cm].join(',')
  if(morningKey!==key){
  morningKey=key
+ const clearance=park.cm+' ซม.'
+ show('parkLabel','กันชนหน้าทั้งสองคันห่างรั้ว '+clearance)
+ show('gapValue',clearance)
+ $('parkGap').setAttribute('aria-valuetext',clearance)
  const [b,a]=morning()
  show('roofMorning','ช่วง 07:00–12:00 น. กระจกหน้าสองคันอยู่ในร่มเฉลี่ย '+ratioFormat(b)+' ก่อนต่อ และ '+ratioFormat(a)+' หลังต่อ')
  $('fitRoof').setAttribute('aria-pressed',String(sameSize(fitted)))
@@ -685,6 +705,12 @@ function attachRoof(){
  $('garageView').onclick=()=>{if(closeBay)preset('main');else goGarage();$('model').scrollIntoView({block:'nearest'})}
  $('seasons').onclick=e=>{const v=e.target.closest('button')?.dataset.d;if(v){stop();setDate(v==='now'?today():date.slice(0,5)+v)}}
  $('roofTime').oninput=e=>{stop();t=+e.target.value;update()}
+ function moveCars(cm){
+ park=parking(cm);$('parkGap').value=cm
+ house();refreshRoof();redraw()
+ }
+ $('parkGap').oninput=e=>moveCars(+e.target.value)
+ $('restorePark').onclick=()=>moveCars(30)
  const sliders={roofL:'d',roofW:'w',roofH:'h',roofOffset:'shift'}
  for(let [id,k] of Object.entries(sliders))$(id).oninput=e=>{aw[k]=+e.target.value;setRoof(true)}
  function useSize(spec){
@@ -761,18 +787,23 @@ function house(){
  }
  cube(pale,0,0,peak-.05,14.68,.19,.15)
  function car(x,color){
- cube(ink,x,-3.48,.31,1.87,4.35,.5);cube(color,x,-3.52,.48,1.96,4.29,.56)
- cube(0x263e4a,x,-3.21,1.06,1.76,2.54,.45);cube(color,x,-3.08,1.5,1.73,1.96,.12)
- face(0x355365,[x-.955,-5.09,1.04],[x+.955,-5.09,1.04],[x+.86,-4.06,1.55],[x-.86,-4.06,1.55])
+ const {front,hood,base,top,rear}=park
+ cube(ink,x,front+2.225,.31,1.87,4.35,.5)
+ cube(color,x,(hood+rear)/2,.48,1.96,rear-hood,.56)
+ cube(color,x,front+.045,.45,1.94,.09,.14)
+ cube(0x263e4a,x,front+2.495,1.06,1.76,2.54,.45)
+ cube(color,x,front+2.625,1.5,1.73,1.96,.12)
+ face(0x355365,[x-.955,base,1.04],[x+.955,base,1.04],[x+.86,top,1.55],[x-.86,top,1.55])
+ cube(ink,x,front+.025,.59,.84,.04,.19)
  for(let s of [-1,1]){
-  cube(chalk,x+s*.68,-5.677,.75,.48,.05,.143);cube(ink,x,-5.68,.59,.84,.04,.19)
-  for(let y of [-4.78,-2.22])ball(0x263138,x+s*.932,y,.51,.17,.36,.36)
+  cube(chalk,x+s*.68,front+.028,.75,.48,.05,.143)
+  for(let y of [front+.925,front+3.485])ball(0x263138,x+s*.932,y,.51,.17,.36,.36)
  }
  }
  car(-5.11,0xeeeeea);car(-2.3,0x47545c)
  cube(wall,-9.48,-.61,.09,.18,13.64,1.78);cube(wall,-.34,6.01,.09,18.36,.18,1.72)
  for(let x of [-9.34,-6.99,-.39,.22,1.98,5.76,8.77])cube(wall,x,-7.19,.09,.24,.25,1.53)
- for(let z of [.3,1.48]){cube(trim,-.26,gateY,z,18.21,.068,.06);cube(trim,8.81,-.54,z,.061,13.33,.064)}
+ for(let z of [.3,1.48]){cube(trim,-.26,gateY,z,18.21,railDepth,.06);cube(trim,8.81,-.54,z,.061,13.33,.064)}
  for(let i=0;i<73;i++)cube(trim,-9.33+i*.25,gateY,.31,.032,.045,1.16)
  for(let i=0;i<50;i++)cube(trim,8.81,-7.06+i*.26,.31,.04,.032,1.15)
  cube(wall,-.3,-7.15,.15,.8,.37,1.41)
@@ -839,7 +870,7 @@ let shadow,shadowKey='',N=896
 function render(W,H,data,fast){
  const p=sun(t),a=bearing-p.az
  const light=view(a,p.alt,N/35,N/2,N/2)
- const sk=[date,t,beta,aw.on,aw.w,aw.d,aw.h,aw.shift].join()
+ const sk=[date,t,beta,aw.on,aw.w,aw.d,aw.h,aw.shift,park.cm].join()
  if(sk!==shadowKey&&light.Z[2]>0){
  shadowKey=sk;shadow=shadow||new Float32Array(N*N);shadow.fill(-100)
  raster(light,N,N,shadow)
