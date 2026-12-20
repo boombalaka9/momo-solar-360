@@ -186,7 +186,8 @@ body.streetFocus #floatW,body.streetFocus #stampEnergy,body.streetFocus .hint{di
 <div class="shadeTop"><div id="streetModes">
 <button data-scene="pair">สองบ้าน</button><button data-scene="solar">บ้านโซล่า</button><button data-scene="across">บ้านตรงข้าม</button><button data-scene="cars">ดูรถฝั่งตรงข้าม</button>
 </div><label>ระยะ 8 ม. <select id="spacing"><option value="gate">รั้วถึงรั้ว</option><option value="beam">คานถึงคาน</option></select></label></div>
-<p id="streetNote"></p></section>
+<div class="shadeTop"><p id="streetNote"></p>
+<div class="compareSwitch" id="plateModes" style="margin-top:8px"><span class="small">ซูมป้ายรั้ว</span><button data-scene="plate-solar">119/66</button><button data-scene="plate-across">119/65</button></div></div></section>
 <section id="garagePanel" class="panel">
 <div class="shadeTop"><div><h2>กันสาดโรงรถบ้านโซล่า</h2><div class="small" id="roofSize">ขนาดโดยประมาณตามแนวโรงรถ</div></div>
 <div class="compareSwitch"><button id="bare" aria-pressed="false">ก่อนต่อ</button><button id="canopy" aria-pressed="true">หลังต่อ</button></div></div>
@@ -718,17 +719,20 @@ function setRoof(on){
  show('toggleClose',on?'ดูก่อนต่อ':'ดูหลังต่อ')
  house();refreshRoof();redraw()
 }
+const plateView=()=>sceneMode==='plate-solar'||sceneMode==='plate-across'
+const solarSide=()=>sceneMode==='solar'||sceneMode==='plate-solar'
 function streetNote(){
+ pressed('plateModes',b=>b.dataset.scene===sceneMode)
  pressed('streetModes',b=>b.dataset.scene===sceneMode)
  document.body.classList.toggle('streetFocus',sceneMode!=='solar')
- const note=sceneMode==='solar'?'บ้านโซล่า 79° · คำนวณเงาโรงรถรวมบ้านตรงข้าม':
+ const note=plateView()?(solarSide()?'บ้านโซล่า · 119/66':'บ้านตรงข้าม · 119/65'):sceneMode==='solar'?'บ้านโซล่า 79° · คำนวณเงาโรงรถรวมบ้านตรงข้าม':
  sceneMode==='pair'?'โรงรถตรงกัน · บ้านโซล่า 79° · บ้านตรงข้าม 259° · ระหว่างรั้ว '+mm(2*gateY-acrossY)+' ม. · ระหว่างคาน '+mm(2*edgeY-acrossY)+' ม.':
  'บ้านตรงข้าม 259° · กันสาดเต็มแนว ไม่มีแผง · เก๋งแดงและ MINI สีน้ำทะเล'
  show('streetNote',note)
 }
 function streetView(mode){
  setClose(false);sceneMode=mode
- const states={pair:[-111,29,1.12],across:[201,17,1.13],cars:[196,9,1.18],solar:[-41,38,1]}
+ const states={'plate-solar':[-9,7,1],'plate-across':[189,7,1],pair:[-111,29,1.12],across:[201,17,1.13],cars:[196,9,1.18],solar:[-41,38,1]}
  ;[azim,pitch,zoom]=states[mode]
  pressed('views',b=>mode==='solar'&&b.dataset.v==='main');streetNote();redraw(false)
 }
@@ -771,7 +775,7 @@ function attachRoof(){
  else{setClose(true);azim=0;pitch=90;zoom=1.14;pressed('views',()=>false);redraw(false)}
  $('model').scrollIntoView({block:'nearest'})
  }
- $('streetModes').onclick=e=>{
+ $('plateModes').onclick=$('streetModes').onclick=e=>{
  const mode=e.target.closest('button')?.dataset.scene
  if(mode){streetView(mode);$('model').scrollIntoView({block:'nearest'})}
  }
@@ -780,7 +784,7 @@ function attachRoof(){
  else{
  const mode=new URLSearchParams(location.search).get('view')
  if(mode==='garage')goGarage()
- else streetView(['across','cars','solar'].includes(mode)?mode:'pair')
+ else streetView(['across','cars','solar','plate-solar','plate-across'].includes(mode)?mode:'pair')
  }
  window.addEventListener('hashchange',()=>{if(location.hash==='#garage')goGarage()})
 }
@@ -800,6 +804,29 @@ function house(){
  for(const side of [-1,1])cube(0xc4ccc7,10.5,acrossY/2+side*(gap/2-.415),.079,3,.31,.006)
  cube(0x95ada0,1,acrossY/2,-.56,22,gap-.76,.57)
  for(let i=-2;i<=2;i++)cube(0xb1bcb7,1+4.5*i,acrossY/2,.078,.024,gap-.97,.002)
+}
+// Cache the lettering at several sizes for the depth-tested plaque faces.
+const plateY=-7.367,plateW=.732,plateH=.244,plateZ=1.13,plateMaps=new Map()
+function lettering(number,scale){
+ const width=scale>310?576:scale>160?288:scale>77?144:scale>38?72:36
+ const key=number+'-'+width
+ if(!plateMaps.has(key)){
+ const canvas=document.createElement('canvas')
+ canvas.width=width;canvas.height=width/3
+ const g=canvas.getContext('2d')
+ g.scale(width/576,width/576);g.fillStyle='#ffffff'
+ g.font='bold 147px Arial, sans-serif';g.textAlign='center';g.textBaseline='alphabetic'
+ g.fillText(number,288,149,500)
+ const data=g.getImageData(0,0,width,width/3)
+ plateMaps.set(key,{width,alpha:data&&data.data})
+ }
+ return plateMaps.get(key)
+}
+function plaque(other){
+ cube(0xbb925b,-.30,plateY+.017,plateZ-.01,plateW+.020,.034,plateH+.02)
+ cube(0x123933,-.30,plateY-.003,plateZ,plateW,.006,plateH)
+ const front=faces[faces.length-5]
+ front.sign={number:other?'119/65':'119/66',dir:other?-1:1}
 }
 function lot(other){
  seed=700
@@ -881,6 +908,7 @@ function lot(other){
  for(let i=0;i<73;i++)cube(trim,-9.33+i*.25,gateY,.31,.032,.045,1.16)
  for(let i=0;i<50;i++)cube(trim,8.81,-7.06+i*.26,.31,.04,.032,1.15)
  cube(wall,-.3,-7.15,.15,.8,.37,1.41)
+ plaque(other)
  cube(0x628954,5.41,-6.39,.1,6.15,.92,.99)
  for(let j=0;j<19;j++)ball(0x74a35a,2.55+j*.319,-6.42,1,.38,.51,.3+random()*.22,6,4)
  function tree(x,y,h){
@@ -953,7 +981,7 @@ function raster(v,W,H,depth,pixels,light,shadow,N){
  }
  for(let i=0;i<faces.length;i++){
  if(pixels&&sceneMode!=='pair'&&i<otherEnd){
- if(sceneMode==='solar' ? i>=solarEnd : i<solarEnd)continue
+ if(solarSide() ? i>=solarEnd : i<solarEnd)continue
  }
  let f=faces[i]
  let pts=f.v.map(v.pt),n=f.n,c=f.c
@@ -967,6 +995,9 @@ function raster(v,W,H,depth,pixels,light,shadow,N){
  }
  let color=k=>0xff000000|(Math.min(255,c[2]*k+(pixels&&light.Z[2]<.02?15:0))<<16)|(Math.min(255,c[1]*k)<<8)|Math.min(255,c[0]*k)
  let lit=color(brightness),dark=color(base*.93)
+ const tex=pixels&&f.sign&&lettering(f.sign.number,v.s)
+ if(tex){c=[255,250,231]}
+ const lightInk=tex&&color(brightness),darkInk=tex&&color(base*.93)
  for(let j=1;j<pts.length-1;j++){
  const [x0,y0,z0]=pts[0],[x1,y1,z1]=pts[j],[x2,y2,z2]=pts[j+1]
  const L=Math.max(0,Math.ceil(Math.min(x0,x1,x2))),R=Math.min(W-1,Math.floor(Math.max(x0,x1,x2)))
@@ -986,7 +1017,18 @@ function raster(v,W,H,depth,pixels,light,shadow,N){
  if(pixels){
  let px=Math.round(light.x+lx*(x-v.x)+hx*(y-v.y)+vx*z),py=Math.round(light.y+ly*(x-v.x)+hy*(y-v.y)+vy*z)
  let sz=lz*(x-v.x)+hz*(y-v.y)+vz*z
- pixels[idx]=light.Z[2]>0&&shadow[py*N+px]>sz+.056?dark:lit
+ const shaded=light.Z[2]>0&&shadow[py*N+px]>sz+.056
+ let surface=shaded?dark:lit
+ if(tex&&tex.alpha){
+ const p0=f.v[0],p1=f.v[j],p2=f.v[j+1]
+ const wx=p0[0]*(1-u-w)+p1[0]*u+p2[0]*w,wz=p0[2]*(1-u-w)+p1[2]*u+p2[2]*w
+ const col=clamp(Math.floor((.5+f.sign.dir*(wx+.30)/plateW)*tex.width),0,tex.width-1)
+ const row=clamp(Math.floor((1-(wz-plateZ)/plateH)*tex.width/3),0,tex.width/3-1)
+ const alpha=tex.alpha[4*(row*tex.width+col)+3]/255,fg=shaded?darkInk:lightInk
+ const blend=shift=>Math.round(((fg>>shift)&255)*alpha+((surface>>shift)&255)*(1-alpha))
+ surface=0xff000000|(blend(16)<<16)|(blend(8)<<8)|blend(0)
+ }
+ pixels[idx]=surface
  }
  }
  }
@@ -1014,6 +1056,12 @@ function render(W,H,data,fast){
  const v0=view(azim,pitch,1,0,0),extent=axis=>dot(axis.map(Math.abs),dim)
  s=Math.min(W*.93/extent(v0.X),H*.83/extent(v0.Y))*zoom
  v=view(azim,pitch,s,W*.5-s*dot(v0.X,center),H*.49-s*dot(v0.Y,center))
+ }
+ if(plateView()){
+ const center=[-.30,solarSide()?plateY:acrossY-plateY,1.08]
+ const v0=view(azim,pitch,1,0,0)
+ s=Math.min(W/2.85,H/1.93)*zoom
+ v=view(azim,pitch,s,W*.5-s*dot(v0.X,center),H*.48-s*dot(v0.Y,center))
  }
  if(closeBay){
  s=Math.min(W/12.3,H/8.4)*zoom
@@ -1149,7 +1197,7 @@ $('resetPower').onclick=()=>{stop();for(let inp of $('controlBlock').querySelect
  if(inp.type==='checkbox')inp.checked=inp.defaultChecked;else inp.value=inp.defaultValue
 }recalc();update()}
 function preset(k){
- if((sceneMode==='across'||sceneMode==='cars')){
+ if(sceneMode==='across'||sceneMode==='cars'||sceneMode==='plate-across'){
  streetView('across')
  if(k!=='main'){
  ;[azim,pitch,zoom]=({front:[180,12,1.11],rear:[0,28,1.1],up:[79,90,1.05]})[k]
